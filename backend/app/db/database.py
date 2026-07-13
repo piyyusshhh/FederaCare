@@ -10,3 +10,9 @@ SessionLocal = sessionmaker( #Creates a session maker.
     autoflush=False, #Autoflush is disabled.
     bind=engine, #Binds the session maker to the database engine.
 ) #Creates a session maker.
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
