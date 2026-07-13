@@ -1,3 +1,5 @@
+from typing import Optional
+
 from sqlalchemy.orm import Session
 
 from app.modules.users.model import User
@@ -22,7 +24,7 @@ class UserRepository:
         self,
         db: Session,
         email: str,
-    ) -> User | None:
+    ) -> Optional[User]:
 
         return (
             db.query(User)
@@ -34,10 +36,14 @@ class UserRepository:
         self,
         db: Session,
         user_id: int,
-    ) -> User | None:
+    ) -> Optional[User]:
 
         return (
             db.query(User)
             .filter(User.id == user_id)
             .first()
         )
+
+
+# Singleton instance
+user_repository = UserRepository()
