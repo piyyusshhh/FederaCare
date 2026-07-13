@@ -11,6 +11,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from alembic import context
 from app.core.settings import settings
 from app.db.base import Base
+from app.modules.users.model import User
 
 
 # this is the Alembic Config object, which provides
