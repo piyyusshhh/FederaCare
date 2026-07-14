@@ -1,8 +1,8 @@
 from datetime import datetime, timedelta, timezone
+from typing import Optional
 
 from jose import JWTError, jwt
 from passlib.context import CryptContext
-from typing import Optional
 
 from app.core.settings import settings
 
@@ -36,6 +36,7 @@ def verify_password(
 
 def create_access_token(
     subject: str,
+    role: str,
 ) -> str:
     """
     Create a JWT access token.
@@ -47,6 +48,7 @@ def create_access_token(
 
     payload = {
         "sub": subject,
+        "role": role,
         "exp": expire,
     }
 
@@ -55,9 +57,11 @@ def create_access_token(
         settings.secret_key,
         algorithm=settings.algorithm,
     )
+
+
 def decode_access_token(
     token: str,
-) -> Optional[str]:
+) -> Optional[dict]:
     """
     Decode a JWT access token and return the subject.
     """
@@ -70,11 +74,15 @@ def decode_access_token(
         )
 
         subject = payload.get("sub")
+        role = payload.get("role")
 
         if subject is None:
             return None
 
-        return subject
+        return {
+            "email": subject,
+            "role": role,
+        }
 
     except JWTError:
-        return None    
+        return None

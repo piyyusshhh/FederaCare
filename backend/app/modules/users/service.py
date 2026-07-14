@@ -31,6 +31,7 @@ class UserService:
             full_name=user_data.full_name,
             email=user_data.email,
             hashed_password=hash_password(user_data.password),
+            role="patient",
         )
 
         return user_repository.create(
@@ -59,7 +60,7 @@ class UserService:
         ):
             raise ValueError("Invalid email or password.")
 
-        return create_access_token(user.email)
+        return create_access_token(subject=user.email,role=user.role,)
 
 
 user_service = UserService()
