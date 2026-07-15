@@ -50,7 +50,7 @@ def login_user(
         },
     )
 
-from app.core.rbac import get_current_user, require_role
+from app.core.rbac import get_current_user, require_roles
 
 @router.get("/me")
 def get_my_profile(
@@ -61,9 +61,20 @@ def get_my_profile(
 
 @router.get("/admin")
 def admin_only(
-    current_user=Depends(require_role("admin")),
+    current_user=Depends(require_roles("admin")),
 ):
     return {
         "message": "Welcome Admin!",
         "user": current_user,
     }
+
+@router.get("/staff")
+def staff_only(
+    current_user=Depends(
+        require_roles("admin", "doctor")
+    ),
+):
+    return {
+        "message": "Welcome Staff!",
+        "user": current_user,
+    }    
