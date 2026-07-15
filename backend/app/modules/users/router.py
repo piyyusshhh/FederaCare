@@ -1,12 +1,11 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
+from app.core.response import success_response
 from app.db.database import get_db
 from app.modules.users.schema import (
-    Token,
     UserCreate,
     UserLogin,
-    UserResponse,
 )
 from app.modules.users.service import user_service
 
@@ -16,26 +15,23 @@ router = APIRouter(
 )
 
 
-@router.post(
-    "/",
-    response_model=UserResponse,
-)
-@router.post(
-    "/",
-    response_model=UserResponse,
-)
+@router.post("/")
 def create_user(
     user: UserCreate,
     db: Session = Depends(get_db),
 ):
-    return user_service.create_user(
+    created_user = user_service.create_user(
         db,
         user,
     )
-@router.post(
-    "/login",
-    response_model=Token,
-)
+
+    return success_response(
+        message="User created successfully.",
+        data=created_user,
+    )
+
+
+@router.post("/login")
 def login_user(
     credentials: UserLogin,
     db: Session = Depends(get_db),
@@ -46,7 +42,10 @@ def login_user(
         credentials.password,
     )
 
-    return {
-        "access_token": token,
-        "token_type": "bearer",
-    }
+    return success_response(
+        message="Login successful.",
+        data={
+            "access_token": token,
+            "token_type": "bearer",
+        },
+    )
