@@ -49,3 +49,21 @@ def login_user(
             "token_type": "bearer",
         },
     )
+
+from app.core.rbac import get_current_user, require_role
+
+@router.get("/me")
+def get_my_profile(
+    current_user=Depends(get_current_user),
+):
+    return current_user
+
+
+@router.get("/admin")
+def admin_only(
+    current_user=Depends(require_role("admin")),
+):
+    return {
+        "message": "Welcome Admin!",
+        "user": current_user,
+    }
