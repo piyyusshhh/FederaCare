@@ -15,6 +15,8 @@ class User(Base):
 
     patient = relationship("Patient",back_populates="user",uselist=False,)
 
+    doctor = relationship("Doctor",back_populates="user",uselist=False,)
+
     email = Column(String(255), unique=True, index=True, nullable=False)
 
     hashed_password = Column(String(255), nullable=False)

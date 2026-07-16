@@ -1,19 +1,13 @@
 from sqlalchemy.orm import Session
 
+from app.common.base_repository import BaseRepository
 from app.modules.patients.model import Patient
 
 
-class PatientRepository:
+class PatientRepository(BaseRepository[Patient]):
 
-    def create(
-        self,
-        db: Session,
-        patient: Patient,
-    ):
-        db.add(patient)
-        db.commit()
-        db.refresh(patient)
-        return patient
+    def __init__(self):
+        super().__init__(Patient)
 
     def get_by_user_id(
         self,

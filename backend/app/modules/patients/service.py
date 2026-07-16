@@ -24,8 +24,8 @@ class PatientService:
         )
 
         if existing_patient:
-            raise ValueError(
-                "Patient profile already exists."
+            raise AlreadyExistsException(
+            "Patient profile already exists."
             )
 
         patient = Patient(

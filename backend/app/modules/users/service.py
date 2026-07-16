@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 from app.modules.users.model import User
 from app.modules.users.repository import user_repository
 from app.modules.users.schema import UserCreate
+from app.core.exceptions import AlreadyExistsException
 from app.core.security import (
     create_access_token,
     hash_password,
@@ -25,8 +26,8 @@ class UserService:
         )
 
         if existing_user:
-            raise ValueError("Email already exists.")
-
+           raise AlreadyExistsException("Email already exists.") 
+        
         user = User(
             full_name=user_data.full_name,
             email=user_data.email,
