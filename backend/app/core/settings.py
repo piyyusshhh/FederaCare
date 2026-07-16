@@ -4,6 +4,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings): 
     app_name: str = "FederaCare"
     app_env: str = "development"
+    environment: str = "development"
     debug: bool = True
 
     secret_key: str

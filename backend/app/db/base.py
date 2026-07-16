@@ -1,3 +1,3 @@
-from sqlalchemy.orm import declarative_base #Imports the declarative base class.
+from sqlalchemy.orm import declarative_base
 
-Base = declarative_base() #Creates a base class for all our models.
+Base = declarative_base()

@@ -1,6 +1,7 @@
 from datetime import datetime
 
 from sqlalchemy import Boolean, Column, DateTime, Integer, String
+from sqlalchemy.orm import relationship
 
 from app.db.base import Base
 
@@ -11,6 +12,8 @@ class User(Base):
     id = Column(Integer, primary_key=True, index=True)
 
     full_name = Column(String(100), nullable=False)
+
+    patient = relationship("Patient",back_populates="user",uselist=False,)
 
     email = Column(String(255), unique=True, index=True, nullable=False)
 

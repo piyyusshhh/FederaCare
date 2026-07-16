@@ -60,7 +60,11 @@ class UserService:
         ):
             raise ValueError("Invalid email or password.")
 
-        return create_access_token(subject=user.email,role=user.role,)
+        return create_access_token(
+            user_id=user.id,
+            subject=user.email,
+            role=user.role,
+        )
 
 
 user_service = UserService()

@@ -35,6 +35,7 @@ def verify_password(
 
 
 def create_access_token(
+    user_id: int,
     subject: str,
     role: str,
 ) -> str:
@@ -47,6 +48,7 @@ def create_access_token(
     )
 
     payload = {
+        "id": user_id,
         "sub": subject,
         "role": role,
         "exp": expire,
@@ -63,7 +65,7 @@ def decode_access_token(
     token: str,
 ) -> Optional[dict]:
     """
-    Decode a JWT access token and return the subject.
+    Decode a JWT access token and return the user information.
     """
 
     try:
@@ -73,13 +75,15 @@ def decode_access_token(
             algorithms=[settings.algorithm],
         )
 
+        user_id = payload.get("id")
         subject = payload.get("sub")
         role = payload.get("role")
 
-        if subject is None:
+        if user_id is None or subject is None:
             return None
 
         return {
+            "id": user_id,
             "email": subject,
             "role": role,
         }

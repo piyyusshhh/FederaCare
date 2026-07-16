@@ -12,6 +12,7 @@ from alembic import context
 from app.core.settings import settings
 from app.db.base import Base
 from app.modules.users.model import User
+from app.modules.patients.model import Patient
 
 
 # this is the Alembic Config object, which provides
