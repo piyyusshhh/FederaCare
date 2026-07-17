@@ -8,6 +8,7 @@ from app.modules.health.router import router as health_router
 from app.modules.patients.router import router as patient_router
 from app.modules.doctors.router import router as doctor_router
 from app.modules.hospitals.router import router as hospital_router
+from app.modules.appointments.router import router as appointment_router
 from app.core.exceptions import (AlreadyExistsException,NotFoundException,UnauthorizedException,ValidationException,)
 
 app = FastAPI(
@@ -77,3 +78,4 @@ app.include_router(health_router)
 app.include_router(patient_router)
 app.include_router(doctor_router)
 app.include_router(hospital_router)
+app.include_router(appointment_router)

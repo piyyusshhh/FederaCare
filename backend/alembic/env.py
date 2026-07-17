@@ -15,6 +15,7 @@ from app.modules.users.model import User
 from app.modules.patients.model import Patient
 from app.modules.doctors.model import Doctor
 from app.modules.hospitals.model import Hospital
+from app.modules.appointments.model import Appointment
 
 
 # this is the Alembic Config object, which provides
