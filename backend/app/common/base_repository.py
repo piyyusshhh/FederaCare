@@ -40,6 +40,24 @@ class BaseRepository(Generic[ModelType]):
             .first()
         )
 
+    def get_all(
+        self,
+        db: Session,
+    ):
+
+        return db.query(self.model).all()
+
+    def update(
+        self,
+        db: Session,
+        obj: ModelType,
+    ) -> ModelType:
+
+        db.commit()
+        db.refresh(obj)
+
+        return obj
+
     def delete(
         self,
         db: Session,

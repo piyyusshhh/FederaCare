@@ -1,3 +1,5 @@
+from datetime import date, time
+
 from sqlalchemy.orm import Session
 
 from app.modules.appointments.model import Appointment
@@ -30,6 +32,20 @@ class AppointmentService:
                 "Patient profile not found."
             )
 
+        # Fix 1: Prevent appointments in the past
+        if appointment_data.appointment_date < date.today():
+            raise ValueError(
+                "Appointment date cannot be in the past."
+            )
+
+        # Fix 4: Validate working hours
+        if (appointment_data.appointment_time < time(9, 0)
+           or appointment_data.appointment_time > time(18, 0)
+           ):
+           raise ValueError(
+           "Appointments can only be booked between 09:00 and 18:00."
+            )    
+
         doctor = doctor_repository.get_by_id(
             db,
             appointment_data.doctor_id,
@@ -43,6 +59,19 @@ class AppointmentService:
         if doctor.hospital_id is None:
             raise ValueError(
                 "Doctor is not assigned to any hospital."
+            )
+
+        # Fix 2: Prevent double booking
+        existing_appointment = appointment_repository.get_by_doctor_and_datetime(
+            db,
+            doctor.id,
+            appointment_data.appointment_date,
+            appointment_data.appointment_time,
+        )
+
+        if existing_appointment:
+            raise ValueError(
+                "Doctor already has an appointment at this time."
             )
 
         appointment = Appointment(
@@ -98,7 +127,22 @@ class AppointmentService:
             appointment_id,
         )
 
-        appointment.status = status_data.status.value
+        current_status = appointment.status
+        new_status = status_data.status.value
+
+        # Fix 3: Restrict invalid status transitions
+        allowed_transitions = {
+            "Scheduled": ["Completed", "Cancelled"],
+            "Completed": [],
+            "Cancelled": [],
+        }
+
+        if new_status not in allowed_transitions.get(current_status, []):
+            raise ValueError(
+                f"Cannot change appointment status from '{current_status}' to '{new_status}'."
+            )
+
+        appointment.status = new_status
 
         return appointment_repository.update(
             db,
@@ -110,16 +154,30 @@ class AppointmentService:
         db: Session,
         appointment_id: int,
     ):
-
-        appointment = self.get_appointment(
+        appointment = appointment_repository.get_by_id(
             db,
             appointment_id,
         )
+
+        if not appointment:
+            raise ValueError(
+                "Appointment not found."
+            )
+
+        # Fix 8: Prevent deleting completed appointments
+        if appointment.status == "Completed":
+            raise ValueError(
+                "Completed appointments cannot be deleted."
+            )
 
         appointment_repository.delete(
             db,
             appointment,
         )
+
+        return {
+            "message": "Appointment deleted successfully."
+        }
 
 
 appointment_service = AppointmentService()
