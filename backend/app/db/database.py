@@ -3,7 +3,7 @@ from sqlalchemy.orm import sessionmaker #Creates a session maker.
 
 from app.core.settings import settings #Imports the settings from the settings file.
 
-engine = create_engine(settings.database_url) #Creates a database engine.
+engine = create_engine(settings.database_url,pool_pre_ping=True,) #Creates a database engine.
 
 SessionLocal = sessionmaker( #Creates a session maker.
     autocommit=False, #Autocommit is disabled.
