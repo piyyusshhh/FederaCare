@@ -13,6 +13,12 @@ from app.db.base import Base
 class Patient(Base):
     __tablename__ = "patients"
 
+    medical_records = relationship(
+    "MedicalRecord",
+    back_populates="patient",
+    cascade="all, delete-orphan",
+)
+
     id = Column(
         Integer,
         primary_key=True,

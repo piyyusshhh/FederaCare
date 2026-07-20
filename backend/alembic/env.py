@@ -16,6 +16,9 @@ from app.modules.patients.model import Patient
 from app.modules.doctors.model import Doctor
 from app.modules.hospitals.model import Hospital
 from app.modules.appointments.model import Appointment
+from app.modules.medical_records.model import MedicalRecord
+from app.modules.uploads.model import UploadedFile
+from app.modules.notifications.model import Notification
 
 
 # this is the Alembic Config object, which provides

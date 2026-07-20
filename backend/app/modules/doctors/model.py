@@ -13,6 +13,11 @@ from app.db.base import Base
 class Doctor(Base):
     __tablename__ = "doctors"
 
+    medical_records = relationship(
+    "MedicalRecord",
+    back_populates="doctor",
+)
+
     id = Column(
         Integer,
         primary_key=True,

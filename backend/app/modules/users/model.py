@@ -21,6 +21,8 @@ class User(Base):
 
     hashed_password = Column(String(255), nullable=False)
 
+    notifications = relationship("Notification",back_populates="user", cascade="all, delete-orphan",)
+
     role = Column(String,nullable=False,default="patient",)
 
     is_active = Column(Boolean, default=True)
