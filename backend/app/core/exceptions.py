@@ -1,6 +1,7 @@
 class AppException(Exception):
     """
     Base application exception.
+    All custom exceptions inherit from this class.
     """
 
     def __init__(
@@ -12,21 +13,50 @@ class AppException(Exception):
         self.status_code = status_code
         super().__init__(message)
 
+
 class AlreadyExistsException(AppException):
-    def __init__(self, message: str):
-        super().__init__(message, status_code=409)
+    """
+    Raised when a resource already exists.
+    """
+
+    def __init__(self, message: str = "Resource already exists."):
+        super().__init__(
+            message=message,
+            status_code=409,
+        )
 
 
 class NotFoundException(AppException):
-    def __init__(self, message: str):
-        super().__init__(message, status_code=404)
+    """
+    Raised when a resource cannot be found.
+    """
+
+    def __init__(self, message: str = "Resource not found."):
+        super().__init__(
+            message=message,
+            status_code=404,
+        )
 
 
 class UnauthorizedException(AppException):
-    def __init__(self, message: str):
-        super().__init__(message, status_code=401)
+    """
+    Raised when authentication fails.
+    """
+
+    def __init__(self, message: str = "Unauthorized."):
+        super().__init__(
+            message=message,
+            status_code=401,
+        )
 
 
 class ValidationException(AppException):
-    def __init__(self, message: str):
-        super().__init__(message, status_code=400)
+    """
+    Raised when validation fails.
+    """
+
+    def __init__(self, message: str = "Validation error."):
+        super().__init__(
+            message=message,
+            status_code=400,
+        )

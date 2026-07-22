@@ -21,20 +21,13 @@ def create_patient(
     db: Session = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
-    try:
-        created_patient = patient_service.create_patient(
-            db=db,
-            user_id=current_user["id"],
-            patient_data=patient,
-        )
+    created_patient = patient_service.create_patient(
+        db=db,
+        user_id=current_user["id"],
+        patient_data=patient,
+    )
 
-        return success_response(
-            message="Patient profile created successfully.",
-            data=created_patient,
-        )
-
-    except ValueError as e:
-        raise HTTPException(
-            status_code=400,
-            detail=str(e),
-        )
+    return success_response(
+        message="Patient profile created successfully.",
+        data=created_patient,
+    )

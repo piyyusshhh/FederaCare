@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from app.core.rbac import get_current_user
@@ -19,20 +19,13 @@ def create_doctor(
     db: Session = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
-    try:
-        created_doctor = doctor_service.create_doctor(
-            db=db,
-            user_id=current_user["id"],
-            doctor_data=doctor,
-        )
+    created_doctor = doctor_service.create_doctor(
+        db=db,
+        user_id=current_user["id"],
+        doctor_data=doctor,
+    )
 
-        return success_response(
-            message="Doctor profile created successfully.",
-            data=created_doctor,
-        )
-
-    except ValueError as e:
-        raise HTTPException(
-            status_code=400,
-            detail=str(e),
-        )
+    return success_response(
+        message="Doctor profile created successfully.",
+        data=created_doctor,
+    )

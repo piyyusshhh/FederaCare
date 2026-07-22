@@ -1,5 +1,5 @@
 from datetime import date
-
+from app.core.exceptions import ( NotFoundException,ValidationException,)
 from sqlalchemy.orm import Session
 
 from app.modules.doctors.repository import doctor_repository
@@ -29,9 +29,7 @@ class MedicalRecordService:
         )
 
         if not patient:
-            raise ValueError(
-                "Patient not found."
-            )
+            raise NotFoundException("Patient not found.")
 
         doctor = doctor_repository.get_by_id(
             db,
@@ -39,21 +37,15 @@ class MedicalRecordService:
         )
 
         if not doctor:
-            raise ValueError(
-                "Doctor not found."
-            )
+            raise NotFoundException("Doctor not found.")
         if not record_data.diagnosis.strip():
-            raise ValueError(
-               "Diagnosis cannot be empty."
-            )    
+            raise ValidationException("Diagnosis cannot be empty.")   
 
         if (
             record_data.follow_up_date
             and record_data.follow_up_date < date.today()
         ):
-            raise ValueError(
-                "Follow-up date cannot be in the past."
-            )
+            raise ValidationException("Follow-up date cannot be in the past.")
 
         record = MedicalRecord(
             patient_id=record_data.patient_id,
@@ -81,9 +73,7 @@ class MedicalRecordService:
         )
 
         if not record:
-            raise ValueError(
-                "Medical record not found."
-            )
+            raise NotFoundException("Medical record not found.")
 
         return record
 
@@ -131,9 +121,7 @@ class MedicalRecordService:
             exclude_unset=True,
         )
         if not update_data:
-         raise ValueError(
-        "No fields provided for update."
-    )
+         raise ValidationException("No fields provided for update.")
         if (
             "follow_up_date" in update_data
             and update_data["follow_up_date"]

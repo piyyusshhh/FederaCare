@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from app.core.rbac import get_current_user
@@ -22,7 +22,7 @@ def create_appointment(
     db: Session = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
-    try:
+   
         created_appointment = appointment_service.create_appointment(
             db=db,
             user_id=current_user["id"],
@@ -34,11 +34,7 @@ def create_appointment(
             data=created_appointment,
         )
 
-    except ValueError as e:
-        raise HTTPException(
-            status_code=400,
-            detail=str(e),
-        )
+   
 
 
 @router.get("/")
@@ -60,7 +56,7 @@ def get_appointment(
     db: Session = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
-    try:
+ 
         appointment = appointment_service.get_appointment(
             db,
             appointment_id,
@@ -71,11 +67,6 @@ def get_appointment(
             data=appointment,
         )
 
-    except ValueError as e:
-        raise HTTPException(
-            status_code=404,
-            detail=str(e),
-        )
 
 
 @router.patch("/{appointment_id}/status")
@@ -85,7 +76,7 @@ def update_appointment_status(
     db: Session = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
-    try:
+
         appointment = appointment_service.update_status(
             db=db,
             appointment_id=appointment_id,
@@ -97,12 +88,7 @@ def update_appointment_status(
             data=appointment,
         )
 
-    except ValueError as e:
-        raise HTTPException(
-            status_code=400,
-            detail=str(e),
-        )
-
+  
 
 @router.delete("/{appointment_id}")
 def delete_appointment(
@@ -110,7 +96,7 @@ def delete_appointment(
     db: Session = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
-    try:
+
         appointment_service.delete_appointment(
             db=db,
             appointment_id=appointment_id,
@@ -120,8 +106,4 @@ def delete_appointment(
             message="Appointment deleted successfully.",
         )
 
-    except ValueError as e:
-        raise HTTPException(
-            status_code=404,
-            detail=str(e),
-        )
+  

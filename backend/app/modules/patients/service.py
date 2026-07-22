@@ -2,6 +2,7 @@ from sqlalchemy.orm import Session
 
 from app.modules.patients.model import Patient
 from app.modules.patients.repository import patient_repository
+from app.core.exceptions import AlreadyExistsException
 from app.modules.patients.schema import (
     PatientCreate,
     PatientUpdate,
@@ -25,7 +26,7 @@ class PatientService:
 
         if existing_patient:
             raise AlreadyExistsException(
-            "Patient profile already exists."
+               "Patient profile already exists."
             )
 
         patient = Patient(
