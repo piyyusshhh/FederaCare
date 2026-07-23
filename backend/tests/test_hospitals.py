@@ -1,16 +1,4 @@
-from app.core.security import create_access_token
-
-
-def get_auth_headers(user):
-    token = create_access_token(
-        user_id=user.id,
-        subject=user.email,
-        role=user.role,
-    )
-
-    return {
-        "Authorization": f"Bearer {token}"
-    }
+from tests.utils import get_auth_headers
 
 def test_create_hospital_success(client):
     payload = {
@@ -109,5 +97,4 @@ def test_duplicate_hospital_name(client):
 
     assert body["message"] == "Hospital already exists."
 
-    
-                
+

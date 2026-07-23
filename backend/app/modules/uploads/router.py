@@ -4,7 +4,6 @@ from fastapi import (
     APIRouter,
     Depends,
     File,
-    HTTPException,
     UploadFile,
 )
 from sqlalchemy.orm import Session
@@ -32,17 +31,12 @@ def upload_medical_file(
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
 ):
-    try:
         return upload_service.upload_file(
             db,
             medical_record_id,
             file,
         )
-    except ValueError as e:
-        raise HTTPException(
-            status_code=404,
-            detail=str(e),
-        )
+    
 
 
 @router.get(

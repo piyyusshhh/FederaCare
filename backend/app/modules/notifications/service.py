@@ -4,6 +4,10 @@ from app.modules.notifications.model import Notification
 from app.modules.notifications.repository import (
     notification_repository,
 )
+from app.core.exceptions import (
+    NotFoundException,
+    ValidationException,
+)
 from app.modules.notifications.schema import (
     NotificationCreate,
     NotificationUpdate,
@@ -24,9 +28,7 @@ class NotificationService:
         )
 
         if not user:
-            raise ValueError(
-                "User not found."
-            )
+            raise NotFoundException("User not found.")
 
         notification = Notification(
             user_id=notification_data.user_id,
@@ -51,9 +53,7 @@ class NotificationService:
         )
 
         if not notification:
-            raise ValueError(
-                "Notification not found."
-            )
+            raise NotFoundException("Notification not found.")
 
         return notification
 
@@ -84,9 +84,9 @@ class NotificationService:
         )
 
         if not update_data:
-            raise ValueError(
-                "No fields provided for update."
-            )
+            raise ValidationException(
+    "No fields provided for update."
+)
 
         for key, value in update_data.items():
             setattr(

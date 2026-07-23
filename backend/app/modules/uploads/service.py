@@ -4,6 +4,7 @@ from uuid import uuid4
 
 from fastapi import UploadFile
 from sqlalchemy.orm import Session
+from app.core.exceptions import NotFoundException
 
 from app.modules.medical_records.repository import (
     medical_record_repository,
@@ -30,9 +31,9 @@ class UploadService:
         )
 
         if not medical_record:
-            raise ValueError(
-                "Medical record not found."
-            )
+            raise NotFoundException(
+              "Medical record not found."
+        )
 
         os.makedirs(
             UPLOAD_DIR,

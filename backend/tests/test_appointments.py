@@ -1,6 +1,6 @@
 from datetime import date, timedelta
 
-from app.core.security import create_access_token
+
 from app.modules.doctors.model import Doctor
 from app.modules.hospitals.model import Hospital
 from app.modules.patients.model import Patient
@@ -10,18 +10,7 @@ from tests.factories import (
     PatientFactory,
 )
 
-
-def get_auth_headers(user):
-    token = create_access_token(
-        user_id=user.id,
-        subject=user.email,
-        role=user.role,
-    )
-
-    return {
-        "Authorization": f"Bearer {token}"
-    }
-
+from tests.utils import get_auth_headers
 
 def test_create_appointment_success(client, db_session, user):
     headers = get_auth_headers(user)
