@@ -1,9 +1,9 @@
 from sqlalchemy.orm import Session
 
+from app.core.exceptions import AlreadyExistsException
 from app.modules.doctors.model import Doctor
 from app.modules.doctors.repository import doctor_repository
 from app.modules.doctors.schema import DoctorCreate
-from app.core.exceptions import AlreadyExistsException
 
 
 class DoctorService:
@@ -21,9 +21,7 @@ class DoctorService:
         )
 
         if existing:
-          raise AlreadyExistsException(
-             "Doctor profile already exists."
-         )
+            raise AlreadyExistsException("Doctor profile already exists.")
 
         doctor = Doctor(
             user_id=user_id,

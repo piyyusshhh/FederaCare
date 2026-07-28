@@ -14,22 +14,14 @@ class HospitalRepository(BaseRepository[Hospital]):
         db: Session,
         email: str,
     ):
-        return (
-            db.query(Hospital)
-            .filter(Hospital.email == email)
-            .first()
-        )
+        return db.query(Hospital).filter(Hospital.email == email).first()
 
     def get_by_name(
         self,
         db: Session,
         name: str,
     ):
-        return (
-            db.query(Hospital)
-            .filter(Hospital.name == name)
-            .first()
-        )
+        return db.query(Hospital).filter(Hospital.name == name).first()
 
 
 hospital_repository = HospitalRepository()

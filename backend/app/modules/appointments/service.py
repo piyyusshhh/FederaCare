@@ -2,7 +2,10 @@ from datetime import date, time
 
 from sqlalchemy.orm import Session
 
-from app.core.exceptions import (NotFoundException,ValidationException,)
+from app.core.exceptions import (
+    NotFoundException,
+    ValidationException,
+)
 from app.modules.appointments.model import Appointment
 from app.modules.appointments.repository import appointment_repository
 from app.modules.appointments.schema import (
@@ -29,21 +32,16 @@ class AppointmentService:
         )
 
         if not patient:
-            raise NotFoundException(
-                "Patient profile not found."
-            )
+            raise NotFoundException("Patient profile not found.")
 
         # Prevent appointments in the past
         if appointment_data.appointment_date < date.today():
-            raise ValidationException(
-                "Appointment date cannot be in the past."
-            )
+            raise ValidationException("Appointment date cannot be in the past.")
 
         # Validate working hours
-        if (
-            appointment_data.appointment_time < time(9, 0)
-            or appointment_data.appointment_time > time(18, 0)
-        ):
+        if appointment_data.appointment_time < time(
+            9, 0
+        ) or appointment_data.appointment_time > time(18, 0):
             raise ValidationException(
                 "Appointments can only be booked between 09:00 and 18:00."
             )
@@ -54,29 +52,21 @@ class AppointmentService:
         )
 
         if not doctor:
-            raise NotFoundException(
-                "Doctor not found."
-            )
+            raise NotFoundException("Doctor not found.")
 
         if doctor.hospital_id is None:
-            raise ValidationException(
-                "Doctor is not assigned to any hospital."
-            )
+            raise ValidationException("Doctor is not assigned to any hospital.")
 
         # Prevent double booking
-        existing_appointment = (
-            appointment_repository.get_by_doctor_and_datetime(
-                db,
-                doctor.id,
-                appointment_data.appointment_date,
-                appointment_data.appointment_time,
-            )
+        existing_appointment = appointment_repository.get_by_doctor_and_datetime(
+            db,
+            doctor.id,
+            appointment_data.appointment_date,
+            appointment_data.appointment_time,
         )
 
         if existing_appointment:
-            raise ValidationException(
-                "Doctor already has an appointment at this time."
-            )
+            raise ValidationException("Doctor already has an appointment at this time.")
 
         appointment = Appointment(
             patient_id=patient.id,
@@ -105,9 +95,7 @@ class AppointmentService:
         )
 
         if not appointment:
-            raise NotFoundException(
-                "Appointment not found."
-            )
+            raise NotFoundException("Appointment not found.")
 
         return appointment
 
@@ -132,10 +120,10 @@ class AppointmentService:
         )
 
         current_status = (
-         appointment.status.value
-         if hasattr(appointment.status, "value")
-         else appointment.status
-)
+            appointment.status.value
+            if hasattr(appointment.status, "value")
+            else appointment.status
+        )
 
         new_status = status_data.status.value
 
@@ -150,8 +138,12 @@ class AppointmentService:
             [],
         ):
             raise ValidationException(
-                f"Cannot change appointment status from '{current_status}' to '{new_status}'."
-            )
+           (
+              f"Cannot change appointment status "
+              f"from '{current_status}' "
+              f"to '{new_status}'."
+          )
+)
 
         appointment.status = status_data.status
 
@@ -172,9 +164,7 @@ class AppointmentService:
         )
 
         if not appointment:
-            raise NotFoundException(
-                "Appointment not found."
-            )
+            raise NotFoundException("Appointment not found.")
 
         current_status = (
             appointment.status.value
@@ -183,24 +173,20 @@ class AppointmentService:
         )
 
         current_status = (
-    appointment.status.value
-    if hasattr(appointment.status, "value")
-    else appointment.status
-)
+            appointment.status.value
+            if hasattr(appointment.status, "value")
+            else appointment.status
+        )
 
         if current_status == "Completed":
-            raise ValidationException(
-                "Completed appointments cannot be deleted."
-            )
+            raise ValidationException("Completed appointments cannot be deleted.")
 
         appointment_repository.delete(
             db,
             appointment,
         )
 
-        return {
-            "message": "Appointment deleted successfully."
-        }
+        return {"message": "Appointment deleted successfully."}
 
 
 appointment_service = AppointmentService()

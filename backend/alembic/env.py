@@ -1,25 +1,14 @@
-from logging.config import fileConfig
-
-from sqlalchemy import engine_from_config
-from sqlalchemy import pool
-
 import os
 import sys
+from logging.config import fileConfig
+
+from sqlalchemy import engine_from_config, pool
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from alembic import context
 from app.core.settings import settings
 from app.db.base import Base
-from app.modules.users.model import User
-from app.modules.patients.model import Patient
-from app.modules.doctors.model import Doctor
-from app.modules.hospitals.model import Hospital
-from app.modules.appointments.model import Appointment
-from app.modules.medical_records.model import MedicalRecord
-from app.modules.uploads.model import UploadedFile
-from app.modules.notifications.model import Notification
-
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
@@ -81,9 +70,7 @@ def run_migrations_online() -> None:
     )
 
     with connectable.connect() as connection:
-        context.configure(
-            connection=connection, target_metadata=target_metadata
-        )
+        context.configure(connection=connection, target_metadata=target_metadata)
 
         with context.begin_transaction():
             context.run_migrations()

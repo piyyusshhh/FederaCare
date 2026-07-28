@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 
 import pytest
 from dotenv import load_dotenv
@@ -8,8 +9,6 @@ from sqlalchemy.orm import sessionmaker
 
 from app.db.database import get_db
 from main import app
-
-from pathlib import Path
 
 load_dotenv(Path(__file__).resolve().parent.parent / ".env.test")
 
@@ -56,6 +55,7 @@ def client(db_session):
 
     app.dependency_overrides.clear()
 
+
 @pytest.fixture
 def user(db_session):
     from tests.factories import UserFactory
@@ -66,4 +66,4 @@ def user(db_session):
     db_session.commit()
     db_session.refresh(user)
 
-    return user    
+    return user

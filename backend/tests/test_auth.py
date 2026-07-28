@@ -1,10 +1,11 @@
 from tests.utils import get_auth_headers
 
+
 def test_create_user_success(client):
     payload = {
         "full_name": "John Doe",
         "email": "john@example.com",
-        "password": "Password123"
+        "password": "Password123",
     }
 
     response = client.post(
@@ -24,11 +25,12 @@ def test_create_user_success(client):
 
     assert "id" in body["data"]
 
+
 def test_duplicate_email(client):
     payload = {
         "full_name": "John Doe",
         "email": "john@example.com",
-        "password": "Password123"
+        "password": "Password123",
     }
 
     # First registration
@@ -41,7 +43,8 @@ def test_duplicate_email(client):
 
     body = response.json()
 
-    assert body["message"] == "Email already exists."    
+    assert body["message"] == "Email already exists."
+
 
 def test_login_success(client):
     payload = {
@@ -72,6 +75,7 @@ def test_login_success(client):
 
     assert body["data"]["token_type"] == "bearer"
 
+
 def test_login_wrong_password(client):
     payload = {
         "full_name": "John Doe",
@@ -95,6 +99,7 @@ def test_login_wrong_password(client):
 
     assert body["message"] == "Invalid email or password."
 
+
 def test_login_unknown_email(client):
     response = client.post(
         "/users/login",
@@ -110,10 +115,12 @@ def test_login_unknown_email(client):
 
     assert body["message"] == "Invalid email or password."
 
+
 def test_me_without_token(client):
     response = client.get("/users/me")
 
     assert response.status_code == 401
+
 
 def test_me_with_token(client, user):
     headers = get_auth_headers(user)
@@ -130,6 +137,7 @@ def test_me_with_token(client, user):
     assert body["email"] == user.email
     assert body["role"] == "patient"
 
+
 def test_admin_requires_admin_role(client, user):
     headers = get_auth_headers(user)
 
@@ -144,6 +152,7 @@ def test_admin_requires_admin_role(client, user):
 
     assert body["detail"] == "Access denied."
 
+
 def test_staff_requires_doctor_or_admin(client, user):
     headers = get_auth_headers(user)
 
@@ -157,6 +166,7 @@ def test_staff_requires_doctor_or_admin(client, user):
     body = response.json()
 
     assert body["detail"] == "Access denied."
+
 
 def test_admin_can_access_admin_route(client, db_session):
     from tests.factories import UserFactory
@@ -178,4 +188,4 @@ def test_admin_can_access_admin_route(client, db_session):
 
     body = response.json()
 
-    assert body["message"] == "Welcome Admin!"                
+    assert body["message"] == "Welcome Admin!"

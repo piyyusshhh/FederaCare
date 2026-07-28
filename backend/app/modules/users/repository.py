@@ -26,11 +26,7 @@ class UserRepository:
         email: str,
     ) -> Optional[User]:
 
-        return (
-            db.query(User)
-            .filter(User.email == email)
-            .first()
-        )
+        return db.query(User).filter(User.email == email).first()
 
     def get_by_id(
         self,
@@ -38,11 +34,7 @@ class UserRepository:
         user_id: int,
     ) -> Optional[User]:
 
-        return (
-            db.query(User)
-            .filter(User.id == user_id)
-            .first()
-        )
+        return db.query(User).filter(User.id == user_id).first()
 
 
 # Singleton instance

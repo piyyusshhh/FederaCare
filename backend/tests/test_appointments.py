@@ -1,16 +1,13 @@
 from datetime import date, timedelta
 
-
-from app.modules.doctors.model import Doctor
-from app.modules.hospitals.model import Hospital
-from app.modules.patients.model import Patient
+from app.modules.appointments.model import AppointmentStatus
 from tests.factories import (
     DoctorFactory,
     HospitalFactory,
     PatientFactory,
 )
-
 from tests.utils import get_auth_headers
+
 
 def test_create_appointment_success(client, db_session, user):
     headers = get_auth_headers(user)
@@ -90,7 +87,8 @@ def test_patient_profile_not_found(client, user):
 
     body = response.json()
 
-    assert body["message"] == "Patient profile not found."    
+    assert body["message"] == "Patient profile not found."
+
 
 def test_doctor_not_found(client, db_session, user):
     headers = get_auth_headers(user)
@@ -121,7 +119,8 @@ def test_doctor_not_found(client, db_session, user):
 
     body = response.json()
 
-    assert body["message"] == "Doctor not found."    
+    assert body["message"] == "Doctor not found."
+
 
 def test_appointment_date_in_past(client, db_session, user):
     headers = get_auth_headers(user)
@@ -173,7 +172,8 @@ def test_appointment_date_in_past(client, db_session, user):
 
     body = response.json()
 
-    assert body["message"] == "Appointment date cannot be in the past."    
+    assert body["message"] == "Appointment date cannot be in the past."
+
 
 def test_appointment_outside_working_hours(client, db_session, user):
     headers = get_auth_headers(user)
@@ -225,10 +225,8 @@ def test_appointment_outside_working_hours(client, db_session, user):
 
     body = response.json()
 
-    assert (
-        body["message"]
-        == "Appointments can only be booked between 09:00 and 18:00."
-    )    
+    assert body["message"] == "Appointments can only be booked between 09:00 and 18:00."
+
 
 def test_double_booking(client, db_session, user):
     headers = get_auth_headers(user)
@@ -288,12 +286,7 @@ def test_double_booking(client, db_session, user):
 
     body = response2.json()
 
-    assert (
-        body["message"]
-        == "Doctor already has an appointment at this time."
-    )    
-
-from app.modules.appointments.model import AppointmentStatus
+    assert body["message"] == "Doctor already has an appointment at this time."
 
 
 def test_update_appointment_status(client, db_session, user):
@@ -357,7 +350,8 @@ def test_update_appointment_status(client, db_session, user):
     body = response.json()
 
     assert body["message"] == "Appointment status updated successfully."
-    assert body["data"]["status"] == AppointmentStatus.COMPLETED.value    
+    assert body["data"]["status"] == AppointmentStatus.COMPLETED.value
+
 
 def test_delete_completed_appointment(client, db_session, user):
     headers = get_auth_headers(user)
@@ -428,4 +422,4 @@ def test_delete_completed_appointment(client, db_session, user):
 
     body = delete_response.json()
 
-    assert body["message"] == "Completed appointments cannot be deleted."    
+    assert body["message"] == "Completed appointments cannot be deleted."

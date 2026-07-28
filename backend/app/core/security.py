@@ -6,7 +6,6 @@ from passlib.context import CryptContext
 
 from app.core.settings import settings
 
-
 # Password hashing configuration
 pwd_context = CryptContext(
     schemes=["bcrypt"],

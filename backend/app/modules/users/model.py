@@ -13,17 +13,33 @@ class User(Base):
 
     full_name = Column(String(100), nullable=False)
 
-    patient = relationship("Patient",back_populates="user",uselist=False,)
+    patient = relationship(
+        "Patient",
+        back_populates="user",
+        uselist=False,
+    )
 
-    doctor = relationship("Doctor",back_populates="user",uselist=False,)
+    doctor = relationship(
+        "Doctor",
+        back_populates="user",
+        uselist=False,
+    )
 
     email = Column(String(255), unique=True, index=True, nullable=False)
 
     hashed_password = Column(String(255), nullable=False)
 
-    notifications = relationship("Notification",back_populates="user", cascade="all, delete-orphan",)
+    notifications = relationship(
+        "Notification",
+        back_populates="user",
+        cascade="all, delete-orphan",
+    )
 
-    role = Column(String,nullable=False,default="patient",)
+    role = Column(
+        String,
+        nullable=False,
+        default="patient",
+    )
 
     is_active = Column(Boolean, default=True)
 

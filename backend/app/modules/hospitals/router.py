@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from app.core.response import success_response
@@ -26,5 +26,3 @@ def create_hospital(
         message="Hospital created successfully.",
         data=created_hospital,
     )
-
-    

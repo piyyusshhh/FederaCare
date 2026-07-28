@@ -4,9 +4,7 @@ from app.common.base_repository import BaseRepository
 from app.modules.uploads.model import UploadedFile
 
 
-class UploadedFileRepository(
-    BaseRepository[UploadedFile]
-):
+class UploadedFileRepository(BaseRepository[UploadedFile]):
     def __init__(self):
         super().__init__(UploadedFile)
 
@@ -17,10 +15,7 @@ class UploadedFileRepository(
     ):
         return (
             db.query(UploadedFile)
-            .filter(
-                UploadedFile.medical_record_id
-                == medical_record_id
-            )
+            .filter(UploadedFile.medical_record_id == medical_record_id)
             .all()
         )
 

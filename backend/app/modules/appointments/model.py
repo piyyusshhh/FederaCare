@@ -6,10 +6,10 @@ from sqlalchemy import (
     Date,
     DateTime,
     ForeignKey,
+    Index,
     Integer,
     String,
     Time,
-    Index,
 )
 from sqlalchemy.orm import relationship
 
@@ -26,13 +26,13 @@ class Appointment(Base):
     __tablename__ = "appointments"
 
     __table_args__ = (
-    Index(
-        "idx_doctor_date_time",
-        "doctor_id",
-        "appointment_date",
-        "appointment_time",
-    ),
-)
+        Index(
+            "idx_doctor_date_time",
+            "doctor_id",
+            "appointment_date",
+            "appointment_time",
+        ),
+    )
 
     id = Column(
         Integer,

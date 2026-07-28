@@ -1,12 +1,12 @@
 from sqlalchemy.orm import Session
 
-from app.modules.notifications.model import Notification
-from app.modules.notifications.repository import (
-    notification_repository,
-)
 from app.core.exceptions import (
     NotFoundException,
     ValidationException,
+)
+from app.modules.notifications.model import Notification
+from app.modules.notifications.repository import (
+    notification_repository,
 )
 from app.modules.notifications.schema import (
     NotificationCreate,
@@ -84,9 +84,7 @@ class NotificationService:
         )
 
         if not update_data:
-            raise ValidationException(
-    "No fields provided for update."
-)
+            raise ValidationException("No fields provided for update.")
 
         for key, value in update_data.items():
             setattr(
@@ -116,9 +114,7 @@ class NotificationService:
             notification,
         )
 
-        return {
-            "message": "Notification deleted successfully."
-        }
+        return {"message": "Notification deleted successfully."}
 
 
 notification_service = NotificationService()

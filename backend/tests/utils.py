@@ -8,6 +8,4 @@ def get_auth_headers(user):
         role=user.role,
     )
 
-    return {
-        "Authorization": f"Bearer {token}"
-    }
+    return {"Authorization": f"Bearer {token}"}

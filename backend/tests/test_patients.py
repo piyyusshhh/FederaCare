@@ -1,5 +1,6 @@
 from tests.utils import get_auth_headers
 
+
 def test_create_patient_success(client, user):
     headers = get_auth_headers(user)
 
@@ -29,6 +30,7 @@ def test_create_patient_success(client, user):
 
     assert body["data"]["gender"] == "Male"
 
+
 def test_create_patient_without_token(client):
     payload = {
         "date_of_birth": "2003-01-15",
@@ -46,6 +48,7 @@ def test_create_patient_without_token(client):
     )
 
     assert response.status_code == 401
+
 
 def test_duplicate_patient_profile(client, user):
     headers = get_auth_headers(user)

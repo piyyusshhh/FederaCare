@@ -14,11 +14,7 @@ class DoctorRepository(BaseRepository[Doctor]):
         db: Session,
         user_id: int,
     ):
-        return (
-            db.query(Doctor)
-            .filter(Doctor.user_id == user_id)
-            .first()
-        )
+        return db.query(Doctor).filter(Doctor.user_id == user_id).first()
 
 
 doctor_repository = DoctorRepository()

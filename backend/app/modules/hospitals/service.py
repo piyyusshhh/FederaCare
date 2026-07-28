@@ -1,10 +1,10 @@
 from sqlalchemy.orm import Session
 
+from app.core.exceptions import AlreadyExistsException
 from app.modules.hospitals.model import Hospital
 from app.modules.hospitals.repository import hospital_repository
 from app.modules.hospitals.schema import HospitalCreate
-from app.core.exceptions import AlreadyExistsException
-from app.core.exceptions import AlreadyExistsException
+
 
 class HospitalService:
 
@@ -27,14 +27,10 @@ class HospitalService:
         print("NAME CHECK:", existing_name)
 
         if existing_email:
-            raise AlreadyExistsException(
-                "Hospital email already exists."
-            )
+            raise AlreadyExistsException("Hospital email already exists.")
 
         if existing_name:
-            raise AlreadyExistsException(
-                "Hospital already exists."
-            )
+            raise AlreadyExistsException("Hospital already exists.")
 
         hospital = Hospital(
             name=hospital_data.name,
@@ -52,5 +48,6 @@ class HospitalService:
             db,
             hospital,
         )
+
 
 hospital_service = HospitalService()

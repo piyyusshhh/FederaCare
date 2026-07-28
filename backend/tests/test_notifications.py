@@ -1,5 +1,6 @@
-from tests.utils import get_auth_headers
 from tests.factories import UserFactory
+from tests.utils import get_auth_headers
+
 
 def test_create_notification_success(client, db_session):
     user = UserFactory()
@@ -42,7 +43,8 @@ def test_create_notification_user_not_found(client, user):
     )
 
     assert response.status_code == 404
-    assert response.json()["message"] == "User not found."        
+    assert response.json()["message"] == "User not found."
+
 
 def test_get_notification_by_id(client, db_session):
     user = UserFactory()
@@ -76,7 +78,8 @@ def test_get_notification_by_id(client, db_session):
     body = response.json()
 
     assert body["id"] == notification_id
-    assert body["title"] == "Reminder"    
+    assert body["title"] == "Reminder"
+
 
 def test_get_user_notifications(client, db_session):
     user = UserFactory()
@@ -115,7 +118,8 @@ def test_get_user_notifications(client, db_session):
 
     body = response.json()
 
-    assert len(body) >= 2    
+    assert len(body) >= 2
+
 
 def test_mark_notification_as_read(client, db_session):
     user = UserFactory()
@@ -148,7 +152,8 @@ def test_mark_notification_as_read(client, db_session):
     )
 
     assert response.status_code == 200
-    assert response.json()["is_read"] is True    
+    assert response.json()["is_read"] is True
+
 
 def test_mark_notification_empty_update(client, db_session):
     user = UserFactory()
@@ -177,7 +182,8 @@ def test_mark_notification_empty_update(client, db_session):
     )
 
     assert response.status_code == 400
-    assert response.json()["message"] == "No fields provided for update."   
+    assert response.json()["message"] == "No fields provided for update."
+
 
 def test_delete_notification(client, db_session):
     user = UserFactory()
@@ -205,10 +211,8 @@ def test_delete_notification(client, db_session):
     )
 
     assert response.status_code == 200
-    assert (
-        response.json()["message"]
-        == "Notification deleted successfully."
-    )     
+    assert response.json()["message"] == "Notification deleted successfully."
+
 
 def test_get_notification_not_found(client, user):
     headers = get_auth_headers(user)
@@ -219,4 +223,4 @@ def test_get_notification_not_found(client, user):
     )
 
     assert response.status_code == 404
-    assert response.json()["message"] == "Notification not found."    
+    assert response.json()["message"] == "Notification not found."

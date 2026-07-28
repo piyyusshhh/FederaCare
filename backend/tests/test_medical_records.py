@@ -5,10 +5,8 @@ from tests.factories import (
     HospitalFactory,
     PatientFactory,
 )
-
 from tests.utils import get_auth_headers
 
- 
 
 def test_create_medical_record_success(client, db_session, user):
     headers = get_auth_headers(user)
@@ -63,6 +61,7 @@ def test_create_medical_record_success(client, db_session, user):
     assert body["doctor_id"] == doctor.id
     assert body["diagnosis"] == "Viral Fever"
 
+
 def test_create_medical_record_patient_not_found(client, user):
     headers = get_auth_headers(user)
 
@@ -86,6 +85,7 @@ def test_create_medical_record_patient_not_found(client, user):
     body = response.json()
 
     assert body["message"] == "Patient not found."
+
 
 def test_create_medical_record_doctor_not_found(client, db_session, user):
     headers = get_auth_headers(user)
@@ -111,7 +111,8 @@ def test_create_medical_record_doctor_not_found(client, db_session, user):
     )
 
     assert response.status_code == 404
-    assert response.json()["message"] == "Doctor not found."        
+    assert response.json()["message"] == "Doctor not found."
+
 
 def test_create_medical_record_empty_diagnosis(client, db_session, user):
     headers = get_auth_headers(user)
@@ -159,7 +160,8 @@ def test_create_medical_record_empty_diagnosis(client, db_session, user):
     )
 
     assert response.status_code == 400
-    assert response.json()["message"] == "Diagnosis cannot be empty."    
+    assert response.json()["message"] == "Diagnosis cannot be empty."
+
 
 def test_create_medical_record_follow_up_date_in_past(client, db_session, user):
     headers = get_auth_headers(user)
@@ -207,10 +209,8 @@ def test_create_medical_record_follow_up_date_in_past(client, db_session, user):
     )
 
     assert response.status_code == 400
-    assert (
-        response.json()["message"]
-        == "Follow-up date cannot be in the past."
-    )    
+    assert response.json()["message"] == "Follow-up date cannot be in the past."
+
 
 def test_get_medical_record_by_id(client, db_session, user):
     headers = get_auth_headers(user)
@@ -269,7 +269,8 @@ def test_get_medical_record_by_id(client, db_session, user):
     body = response.json()
 
     assert body["id"] == record_id
-    assert body["diagnosis"] == "Malaria"    
+    assert body["diagnosis"] == "Malaria"
+
 
 def test_update_medical_record(client, db_session, user):
     headers = get_auth_headers(user)
@@ -332,7 +333,8 @@ def test_update_medical_record(client, db_session, user):
     body = update_response.json()
 
     assert body["diagnosis"] == "Typhoid"
-    assert body["notes"] == "Updated after lab results"    
+    assert body["notes"] == "Updated after lab results"
+
 
 def test_delete_medical_record(client, db_session, user):
     headers = get_auth_headers(user)
@@ -387,7 +389,4 @@ def test_delete_medical_record(client, db_session, user):
     )
 
     assert delete_response.status_code == 200
-    assert (
-        delete_response.json()["message"]
-        == "Medical record deleted successfully."
-    )    
+    assert delete_response.json()["message"] == "Medical record deleted successfully."

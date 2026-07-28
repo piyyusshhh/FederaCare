@@ -22,19 +22,17 @@ def create_appointment(
     db: Session = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
-   
-        created_appointment = appointment_service.create_appointment(
-            db=db,
-            user_id=current_user["id"],
-            appointment_data=appointment,
-        )
 
-        return success_response(
-            message="Appointment created successfully.",
-            data=created_appointment,
-        )
+    created_appointment = appointment_service.create_appointment(
+        db=db,
+        user_id=current_user["id"],
+        appointment_data=appointment,
+    )
 
-   
+    return success_response(
+        message="Appointment created successfully.",
+        data=created_appointment,
+    )
 
 
 @router.get("/")
@@ -56,17 +54,16 @@ def get_appointment(
     db: Session = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
- 
-        appointment = appointment_service.get_appointment(
-            db,
-            appointment_id,
-        )
 
-        return success_response(
-            message="Appointment fetched successfully.",
-            data=appointment,
-        )
+    appointment = appointment_service.get_appointment(
+        db,
+        appointment_id,
+    )
 
+    return success_response(
+        message="Appointment fetched successfully.",
+        data=appointment,
+    )
 
 
 @router.patch("/{appointment_id}/status")
@@ -77,18 +74,17 @@ def update_appointment_status(
     current_user=Depends(get_current_user),
 ):
 
-        appointment = appointment_service.update_status(
-            db=db,
-            appointment_id=appointment_id,
-            status_data=status_data,
-        )
+    appointment = appointment_service.update_status(
+        db=db,
+        appointment_id=appointment_id,
+        status_data=status_data,
+    )
 
-        return success_response(
-            message="Appointment status updated successfully.",
-            data=appointment,
-        )
+    return success_response(
+        message="Appointment status updated successfully.",
+        data=appointment,
+    )
 
-  
 
 @router.delete("/{appointment_id}")
 def delete_appointment(
@@ -97,13 +93,11 @@ def delete_appointment(
     current_user=Depends(get_current_user),
 ):
 
-        appointment_service.delete_appointment(
-            db=db,
-            appointment_id=appointment_id,
-        )
+    appointment_service.delete_appointment(
+        db=db,
+        appointment_id=appointment_id,
+    )
 
-        return success_response(
-            message="Appointment deleted successfully.",
-        )
-
-  
+    return success_response(
+        message="Appointment deleted successfully.",
+    )

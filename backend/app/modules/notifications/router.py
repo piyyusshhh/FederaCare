@@ -32,12 +32,11 @@ def create_notification(
     notification: NotificationCreate,
     db: Session = Depends(get_db),
 ):
-   
-        return notification_service.create_notification(
-            db,
-            notification,
-        )
-    
+
+    return notification_service.create_notification(
+        db,
+        notification,
+    )
 
 
 @router.get(
@@ -62,12 +61,11 @@ def get_notification(
     notification_id: int,
     db: Session = Depends(get_db),
 ):
-   
-        return notification_service.get_notification(
-            db,
-            notification_id,
-        )
-    
+
+    return notification_service.get_notification(
+        db,
+        notification_id,
+    )
 
 
 @router.put(
@@ -79,13 +77,13 @@ def mark_notification_as_read(
     notification: NotificationUpdate,
     db: Session = Depends(get_db),
 ):
-    
-        return notification_service.mark_as_read(
-            db,
-            notification_id,
-            notification,
-        )
-  
+
+    return notification_service.mark_as_read(
+        db,
+        notification_id,
+        notification,
+    )
+
 
 @router.delete(
     "/{notification_id}",
@@ -95,8 +93,7 @@ def delete_notification(
     db: Session = Depends(get_db),
 ):
 
-        return notification_service.delete_notification(
-            db,
-            notification_id,
-        )
-  
+    return notification_service.delete_notification(
+        db,
+        notification_id,
+    )

@@ -1,13 +1,10 @@
 import io
 
-
 from tests.factories import (
     DoctorFactory,
     PatientFactory,
     UserFactory,
 )
-
-
 from tests.utils import get_auth_headers
 
 
@@ -23,13 +20,9 @@ def test_upload_file_success(client, db_session):
     db_session.commit()
 
     # Create patient & doctor linked to their users
-    patient = PatientFactory(
-        user_id=patient_user.id
-    )
+    patient = PatientFactory(user_id=patient_user.id)
 
-    doctor = DoctorFactory(
-        user_id=doctor_user.id
-    )
+    doctor = DoctorFactory(user_id=doctor_user.id)
 
     db_session.add_all([patient, doctor])
     db_session.commit()
@@ -76,6 +69,7 @@ def test_upload_file_success(client, db_session):
     assert body["file_name"] == "report.txt"
     assert body["file_type"] == "text/plain"
 
+
 def test_upload_file_medical_record_not_found(client, db_session):
     user = UserFactory(role="admin")
     db_session.add(user)
@@ -97,6 +91,7 @@ def test_upload_file_medical_record_not_found(client, db_session):
 
     assert response.status_code == 404
     assert response.json()["message"] == "Medical record not found."
+
 
 def test_get_uploaded_files(client, db_session):
     user = UserFactory(role="admin")
@@ -148,6 +143,7 @@ def test_get_uploaded_files(client, db_session):
     assert response.status_code == 200
     assert len(response.json()) == 1
 
+
 def test_get_uploaded_files_empty(client, db_session):
     user = UserFactory(role="admin")
 
@@ -184,7 +180,8 @@ def test_get_uploaded_files_empty(client, db_session):
     )
 
     assert response.status_code == 200
-    assert response.json() == []    
+    assert response.json() == []
+
 
 def test_multiple_uploaded_files(client, db_session):
     user = UserFactory(role="admin")
@@ -246,4 +243,4 @@ def test_multiple_uploaded_files(client, db_session):
     )
 
     assert response.status_code == 200
-    assert len(response.json()) == 2    
+    assert len(response.json()) == 2

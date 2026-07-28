@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
+from app.core.rbac import get_current_user, require_roles
 from app.core.response import success_response
 from app.db.database import get_db
 from app.modules.users.schema import (
@@ -50,7 +51,6 @@ def login_user(
         },
     )
 
-from app.core.rbac import get_current_user, require_roles
 
 @router.get("/me")
 def get_my_profile(
@@ -68,13 +68,12 @@ def admin_only(
         "user": current_user,
     }
 
+
 @router.get("/staff")
 def staff_only(
-    current_user=Depends(
-        require_roles("admin", "doctor")
-    ),
+    current_user=Depends(require_roles("admin", "doctor")),
 ):
     return {
         "message": "Welcome Staff!",
         "user": current_user,
-    }    
+    }

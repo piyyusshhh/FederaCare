@@ -35,6 +35,7 @@ class AppointmentCreate(BaseModel):
         example="Patient has fever for two days.",
     )
 
+
 class AppointmentStatusUpdate(BaseModel):
     status: AppointmentStatus
 

@@ -1,7 +1,11 @@
 from datetime import date
-from app.core.exceptions import ( NotFoundException,ValidationException,)
+
 from sqlalchemy.orm import Session
 
+from app.core.exceptions import (
+    NotFoundException,
+    ValidationException,
+)
 from app.modules.doctors.repository import doctor_repository
 from app.modules.medical_records.model import MedicalRecord
 from app.modules.medical_records.repository import (
@@ -39,12 +43,9 @@ class MedicalRecordService:
         if not doctor:
             raise NotFoundException("Doctor not found.")
         if not record_data.diagnosis.strip():
-            raise ValidationException("Diagnosis cannot be empty.")   
+            raise ValidationException("Diagnosis cannot be empty.")
 
-        if (
-            record_data.follow_up_date
-            and record_data.follow_up_date < date.today()
-        ):
+        if record_data.follow_up_date and record_data.follow_up_date < date.today():
             raise ValidationException("Follow-up date cannot be in the past.")
 
         record = MedicalRecord(
@@ -121,15 +122,13 @@ class MedicalRecordService:
             exclude_unset=True,
         )
         if not update_data:
-         raise ValidationException("No fields provided for update.")
+            raise ValidationException("No fields provided for update.")
         if (
             "follow_up_date" in update_data
             and update_data["follow_up_date"]
             and update_data["follow_up_date"] < date.today()
         ):
-            raise ValueError(
-                "Follow-up date cannot be in the past."
-            )
+            raise ValueError("Follow-up date cannot be in the past.")
 
         for key, value in update_data.items():
             setattr(
@@ -158,9 +157,7 @@ class MedicalRecordService:
             record,
         )
 
-        return {
-            "message": "Medical record deleted successfully."
-        }
+        return {"message": "Medical record deleted successfully."}
 
 
 medical_record_service = MedicalRecordService()

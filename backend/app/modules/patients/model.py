@@ -4,7 +4,6 @@ from sqlalchemy import (
     Integer,
     String,
 )
-
 from sqlalchemy.orm import relationship
 
 from app.db.base import Base
@@ -14,10 +13,10 @@ class Patient(Base):
     __tablename__ = "patients"
 
     medical_records = relationship(
-    "MedicalRecord",
-    back_populates="patient",
-    cascade="all, delete-orphan",
-)
+        "MedicalRecord",
+        back_populates="patient",
+        cascade="all, delete-orphan",
+    )
 
     id = Column(
         Integer,

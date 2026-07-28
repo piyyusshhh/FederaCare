@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, Text, Date, DateTime, ForeignKey
+from sqlalchemy import Column, Date, DateTime, ForeignKey, Integer, Text
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 
@@ -58,9 +58,7 @@ class MedicalRecord(Base):
         back_populates="medical_records",
     )
     uploaded_files = relationship(
-    "UploadedFile",
-    back_populates="medical_record",
-    cascade="all, delete-orphan",
-)
-
-
+        "UploadedFile",
+        back_populates="medical_record",
+        cascade="all, delete-orphan",
+    )

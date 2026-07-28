@@ -34,11 +34,7 @@ class BaseRepository(Generic[ModelType]):
         obj_id: int,
     ):
 
-        return (
-            db.query(self.model)
-            .filter(self.model.id == obj_id)
-            .first()
-        )
+        return db.query(self.model).filter(self.model.id == obj_id).first()
 
     def get_all(
         self,

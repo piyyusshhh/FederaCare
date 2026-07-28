@@ -1,4 +1,4 @@
-from tests.utils import get_auth_headers
+
 
 def test_create_hospital_success(client):
     payload = {
@@ -24,6 +24,7 @@ def test_create_hospital_success(client):
 
     assert body["message"] == "Hospital created successfully."
     assert body["data"]["name"] == "Apollo Hospital"
+
 
 def test_duplicate_hospital_email(client):
     payload = {
@@ -55,6 +56,7 @@ def test_duplicate_hospital_email(client):
     body = response2.json()
 
     assert body["message"] == "Hospital email already exists."
+
 
 def test_duplicate_hospital_name(client):
     payload1 = {
@@ -96,5 +98,3 @@ def test_duplicate_hospital_name(client):
     body = response.json()
 
     assert body["message"] == "Hospital already exists."
-
-

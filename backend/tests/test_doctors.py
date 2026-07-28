@@ -1,4 +1,6 @@
 from tests.utils import get_auth_headers
+
+
 def test_create_doctor_success(client, user):
     headers = get_auth_headers(user)
 
@@ -23,6 +25,7 @@ def test_create_doctor_success(client, user):
 
     assert body["message"] == "Doctor profile created successfully."
     assert body["data"]["specialization"] == "Cardiologist"
+
 
 def test_duplicate_doctor_profile(client, user):
     headers = get_auth_headers(user)
@@ -55,6 +58,7 @@ def test_duplicate_doctor_profile(client, user):
 
     assert body["message"] == "Doctor profile already exists."
 
+
 def test_create_doctor_without_token(client):
     payload = {
         "specialization": "Cardiologist",
@@ -70,4 +74,3 @@ def test_create_doctor_without_token(client):
     )
 
     assert response.status_code == 401
-

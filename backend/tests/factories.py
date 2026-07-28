@@ -2,10 +2,10 @@ import factory
 from faker import Faker
 
 from app.core.security import hash_password
-from app.modules.users.model import User
-from app.modules.patients.model import Patient
 from app.modules.doctors.model import Doctor
 from app.modules.hospitals.model import Hospital
+from app.modules.patients.model import Patient
+from app.modules.users.model import User
 
 fake = Faker()
 
@@ -19,9 +19,7 @@ class UserFactory(factory.Factory):
 
     full_name = factory.LazyFunction(fake.name)
     email = factory.LazyFunction(fake.email)
-    hashed_password = factory.LazyFunction(
-        lambda: hash_password("Password123")
-    )
+    hashed_password = factory.LazyFunction(lambda: hash_password("Password123"))
     role = "patient"
     is_active = True
 
@@ -51,31 +49,19 @@ class HospitalFactory(factory.Factory):
     class Meta:
         model = Hospital
 
-    name = factory.Sequence(
-        lambda n: f"Hospital {n}"
-    )
+    name = factory.Sequence(lambda n: f"Hospital {n}")
 
     hospital_type = "General"
 
-    address = factory.LazyFunction(
-        fake.address
-    )
+    address = factory.LazyFunction(fake.address)
 
-    city = factory.LazyFunction(
-        fake.city
-    )
+    city = factory.LazyFunction(fake.city)
 
-    state = factory.LazyFunction(
-        fake.state
-    )
+    state = factory.LazyFunction(fake.state)
 
-    phone = factory.Sequence(
-        lambda n: f"9999900{n:04d}"
-    )
+    phone = factory.Sequence(lambda n: f"9999900{n:04d}")
 
-    email = factory.Sequence(
-        lambda n: f"hospital{n}@test.com"
-    )
+    email = factory.Sequence(lambda n: f"hospital{n}@test.com")
 
     total_beds = 100
 

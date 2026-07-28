@@ -31,12 +31,11 @@ def upload_medical_file(
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
 ):
-        return upload_service.upload_file(
-            db,
-            medical_record_id,
-            file,
-        )
-    
+    return upload_service.upload_file(
+        db,
+        medical_record_id,
+        file,
+    )
 
 
 @router.get(

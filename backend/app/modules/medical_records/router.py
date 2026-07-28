@@ -28,12 +28,12 @@ def create_medical_record(
     record: MedicalRecordCreate,
     db: Session = Depends(get_db),
 ):
-   
-        return medical_record_service.create_record(
-            db,
-            record,
-        )
-   
+
+    return medical_record_service.create_record(
+        db,
+        record,
+    )
+
 
 @router.get(
     "",
@@ -53,12 +53,12 @@ def get_medical_record(
     record_id: int,
     db: Session = Depends(get_db),
 ):
-   
-        return medical_record_service.get_record(
-            db,
-            record_id,
-        )
-   
+
+    return medical_record_service.get_record(
+        db,
+        record_id,
+    )
+
 
 @router.get(
     "/patient/{patient_id}",
@@ -97,13 +97,13 @@ def update_medical_record(
     record: MedicalRecordUpdate,
     db: Session = Depends(get_db),
 ):
-   
-        return medical_record_service.update_record(
-            db,
-            record_id,
-            record,
-        )
-   
+
+    return medical_record_service.update_record(
+        db,
+        record_id,
+        record,
+    )
+
 
 @router.delete(
     "/{record_id}",
@@ -113,8 +113,7 @@ def delete_medical_record(
     db: Session = Depends(get_db),
 ):
 
-        return medical_record_service.delete_record(
-            db,
-            record_id,
-        )
-    
+    return medical_record_service.delete_record(
+        db,
+        record_id,
+    )

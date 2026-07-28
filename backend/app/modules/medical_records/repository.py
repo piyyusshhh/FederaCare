@@ -17,12 +17,8 @@ class MedicalRecordRepository(
     ):
         return (
             db.query(MedicalRecord)
-            .filter(
-                MedicalRecord.patient_id == patient_id
-            )
-            .order_by(
-                MedicalRecord.created_at.desc()
-            )
+            .filter(MedicalRecord.patient_id == patient_id)
+            .order_by(MedicalRecord.created_at.desc())
             .all()
         )
 
@@ -33,12 +29,8 @@ class MedicalRecordRepository(
     ):
         return (
             db.query(MedicalRecord)
-            .filter(
-                MedicalRecord.doctor_id == doctor_id
-            )
-            .order_by(
-                MedicalRecord.created_at.desc()
-            )
+            .filter(MedicalRecord.doctor_id == doctor_id)
+            .order_by(MedicalRecord.created_at.desc())
             .all()
         )
 
