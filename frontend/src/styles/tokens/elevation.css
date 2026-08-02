@@ -1,0 +1,58 @@
+/**
+ * FederaCare — Elevation (shadow) tokens.
+ *
+ * Shadows cannot be a single fixed set: on a light surface depth reads as a
+ * soft tinted shadow, while on a dark surface the same shadow is invisible and
+ * depth has to come from a stronger cast plus a light top edge.
+ *
+ * So the shadows are defined per theme as `--elevation-*` and mapped into
+ * Tailwind's `--shadow-*` namespace with `inline`, which keeps the utility
+ * referencing the variable. One `shadow-md` class then renders correctly in
+ * both themes.
+ *
+ * Each level pairs a tight contact shadow with a wider ambient shadow, which
+ * is what makes the depth read as physical rather than as a grey blur.
+ */
+
+:root {
+  --shadow-tint: 250;
+
+  --elevation-2xs: 0 1px 1px 0 oklch(0.205 0.01 var(--shadow-tint) / 5%);
+  --elevation-xs:
+    0 1px 2px 0 oklch(0.205 0.01 var(--shadow-tint) / 6%),
+    0 1px 1px -1px oklch(0.205 0.01 var(--shadow-tint) / 4%);
+  --elevation-sm:
+    0 1px 2px 0 oklch(0.205 0.01 var(--shadow-tint) / 6%),
+    0 2px 4px -1px oklch(0.205 0.01 var(--shadow-tint) / 8%);
+  --elevation-md:
+    0 2px 4px -1px oklch(0.205 0.01 var(--shadow-tint) / 6%),
+    0 6px 12px -2px oklch(0.205 0.01 var(--shadow-tint) / 10%);
+  --elevation-lg:
+    0 4px 8px -2px oklch(0.205 0.01 var(--shadow-tint) / 6%),
+    0 14px 24px -6px oklch(0.205 0.01 var(--shadow-tint) / 12%);
+  --elevation-xl:
+    0 8px 16px -4px oklch(0.205 0.01 var(--shadow-tint) / 7%),
+    0 28px 48px -12px oklch(0.205 0.01 var(--shadow-tint) / 16%);
+  --elevation-2xl: 0 40px 72px -16px oklch(0.205 0.01 var(--shadow-tint) / 24%);
+}
+
+.dark {
+  --elevation-2xs: 0 1px 1px 0 oklch(0 0 0 / 30%);
+  --elevation-xs: 0 1px 2px 0 oklch(0 0 0 / 40%), inset 0 1px 0 0 oklch(1 0 0 / 4%);
+  --elevation-sm: 0 2px 4px -1px oklch(0 0 0 / 45%), inset 0 1px 0 0 oklch(1 0 0 / 4%);
+  --elevation-md: 0 6px 12px -2px oklch(0 0 0 / 50%), inset 0 1px 0 0 oklch(1 0 0 / 5%);
+  --elevation-lg: 0 14px 24px -6px oklch(0 0 0 / 55%), inset 0 1px 0 0 oklch(1 0 0 / 6%);
+  --elevation-xl: 0 28px 48px -12px oklch(0 0 0 / 60%), inset 0 1px 0 0 oklch(1 0 0 / 7%);
+  --elevation-2xl:
+    0 40px 72px -16px oklch(0 0 0 / 70%), inset 0 1px 0 0 oklch(1 0 0 / 8%);
+}
+
+@theme inline {
+  --shadow-2xs: var(--elevation-2xs);
+  --shadow-xs: var(--elevation-xs);
+  --shadow-sm: var(--elevation-sm);
+  --shadow-md: var(--elevation-md);
+  --shadow-lg: var(--elevation-lg);
+  --shadow-xl: var(--elevation-xl);
+  --shadow-2xl: var(--elevation-2xl);
+}

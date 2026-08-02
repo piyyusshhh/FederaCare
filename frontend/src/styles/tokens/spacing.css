@@ -1,0 +1,37 @@
+/**
+ * FederaCare — Spacing and layout tokens.
+ *
+ * Tailwind v4 derives its whole numeric spacing scale from `--spacing`, so
+ * `p-4` is `calc(var(--spacing) * 4)`. Keeping the 4px base means the default
+ * scale stays intact and predictable.
+ *
+ * The named tokens below cover application chrome whose size must stay
+ * identical across every screen. Defining them once prevents the classic
+ * "sidebar is 256px here and 260px there" drift, and they participate in the
+ * spacing namespace, so `w-sidebar`, `h-header` and `pt-header` all work.
+ */
+
+@theme {
+  --spacing: 0.25rem;
+
+  /* Application chrome. */
+  --spacing-header: 3.5rem;
+  --spacing-sidebar: 16rem;
+  --spacing-sidebar-collapsed: 3.75rem;
+
+  /* Horizontal page gutters, stepped per breakpoint by layout components. */
+  --spacing-gutter-sm: 1rem;
+  --spacing-gutter-md: 1.5rem;
+  --spacing-gutter-lg: 2rem;
+
+  /* Minimum interactive target. WCAG 2.2 (2.5.8) requires 24px; 36px keeps
+     controls comfortable on touch without inflating dense data tables. */
+  --spacing-tap: 2.25rem;
+
+  /*
+   * Maximum width of a page's content column. Lives in the `--container-*`
+   * namespace because that is what backs `max-w-*` and the `@container`
+   * variants, so this becomes `max-w-content`.
+   */
+  --container-content: 90rem;
+}

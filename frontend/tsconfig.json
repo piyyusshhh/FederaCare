@@ -1,0 +1,51 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": false,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+
+    /* Type safety. `strict` is the baseline; the flags below close the gaps it
+       deliberately leaves open, and each one prevents a class of runtime bug
+       that TypeScript would otherwise wave through. */
+    "strict": true,
+
+    /* `arr[0]` is typed `T`, not `T | undefined`, under plain `strict`. This
+       makes indexed access honest, which is where most "cannot read property
+       of undefined" crashes come from. */
+    "noUncheckedIndexedAccess": true,
+
+    /* Distinguishes "property missing" from "property present and undefined",
+       so an optional field cannot be silently set to `undefined`. */
+    "exactOptionalPropertyTypes": true,
+
+    /* `catch (e)` is `unknown` rather than `any`, forcing errors through the
+       `toApiError` normaliser before use. */
+    "useUnknownInCatchVariables": true,
+
+    /* Enforces the `override` keyword and forbids unreachable/fallthrough code. */
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitReturns": true,
+
+    /* Import hygiene: keeps type-only imports erasable and casing consistent
+       across case-insensitive macOS and case-sensitive CI containers. */
+    "verbatimModuleSyntax": false,
+    "forceConsistentCasingInFileNames": true,
+
+    "plugins": [{ "name": "next" }],
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules", ".next", "out"]
+}

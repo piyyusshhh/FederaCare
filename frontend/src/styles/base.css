@@ -1,0 +1,86 @@
+/**
+ * FederaCare — Base layer.
+ *
+ * Global element defaults only. Anything that belongs to a single component
+ * lives with that component; anything reusable becomes a token or a utility.
+ */
+
+@layer base {
+  /**
+   * Tells the browser which palette native UI (scrollbars, form controls,
+   * date pickers, autofill) should render with. Without this, a dark theme
+   * still shows light-mode scrollbars and white autofilled inputs.
+   */
+  :root {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-body-md text-foreground;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Ragged-right headings look accidental; balancing avoids orphan words. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /**
+   * A visible focus ring is the only way keyboard users can tell where they
+   * are. `:focus-visible` shows it for keyboard interaction while leaving
+   * pointer clicks clean, so there is never a reason to remove it.
+   */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  ::selection {
+    @apply bg-primary/20 text-foreground;
+  }
+
+  /* Themed, unobtrusive scrollbars — dense dashboards scroll constantly. */
+  * {
+    scrollbar-color: var(--border) transparent;
+    scrollbar-width: thin;
+  }
+
+  /**
+   * Honours the OS "reduce motion" setting. Vestibular disorders make large
+   * transitions genuinely painful, so animation is reduced to a near-instant
+   * state change rather than removed (which can break transition callbacks).
+   */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

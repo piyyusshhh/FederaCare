@@ -1,0 +1,6 @@
+#!/bin/sh
+# Git runs hooks from the repository root, so switch into the frontend package
+# before invoking lint-staged. Scoping it this way also means a backend-only
+# commit exits immediately with nothing staged to check.
+cd frontend || exit 0
+npx --no-install lint-staged
