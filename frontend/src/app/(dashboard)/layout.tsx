@@ -17,7 +17,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
       <main
         id="main-content"
         tabIndex={-1}
-        className="mx-auto w-full max-w-content flex-1 px-gutter-sm py-6 md:px-gutter-md lg:px-gutter-lg"
+        className="mx-auto w-full max-w-content flex-1 px-page-sm py-6 md:px-page-md lg:px-page-lg"
       >
         {children}
       </main>

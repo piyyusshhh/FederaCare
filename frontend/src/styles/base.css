@@ -5,6 +5,44 @@
  * lives with that component; anything reusable becomes a token or a utility.
  */
 
+/**
+ * Loading shimmer, used by `components/ui/skeleton.tsx`.
+ *
+ * A masked highlight travelling left to right, rather than an opacity pulse.
+ * The overlay is a pseudo-element so the utility can be applied to any element
+ * without wrapping it, and `overflow: hidden` clips the sweep to the shape —
+ * including rounded corners.
+ *
+ * The global `prefers-reduced-motion` rule below collapses the animation, so
+ * the block simply renders flat for users who ask for less movement.
+ */
+@utility shimmer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-foreground) 50%,
+      transparent
+    );
+    opacity: 0.06;
+    animation: federacare-shimmer 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes federacare-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
 @layer base {
   /**
    * Tells the browser which palette native UI (scrollbars, form controls,
@@ -30,7 +68,7 @@
   }
 
   body {
-    @apply bg-background text-body-md text-foreground;
+    @apply bg-background text-body text-foreground;
     font-synthesis-weight: none;
     text-rendering: optimizeLegibility;
   }

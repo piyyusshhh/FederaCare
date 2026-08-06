@@ -9,6 +9,8 @@ export const siteConfig = {
   name: env.NEXT_PUBLIC_APP_NAME,
   shortName: 'FederaCare',
   url: env.NEXT_PUBLIC_APP_URL,
+  /** One-line positioning statement. Used in the stacked logo lockup. */
+  tagline: 'Federated Healthcare Intelligence',
   description:
     'Privacy-preserving federated learning platform that lets hospitals train shared clinical models without moving patient data.',
   locale: 'en',

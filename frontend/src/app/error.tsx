@@ -30,11 +30,11 @@ export default function RouteError({
     <main
       id="main-content"
       tabIndex={-1}
-      className="mx-auto flex min-h-svh w-full max-w-prose flex-col justify-center px-gutter-sm text-center"
+      className="mx-auto flex min-h-svh w-full max-w-prose flex-col justify-center px-page-sm text-center"
     >
-      <p className="text-overline text-muted-foreground uppercase">Unexpected error</p>
-      <h1 className="mt-2 text-heading-lg">Something went wrong</h1>
-      <p className="mt-3 text-body-md text-muted-foreground">
+      <p className="text-label text-muted-foreground uppercase">Unexpected error</p>
+      <h1 className="mt-2 text-h2">Something went wrong</h1>
+      <p className="mt-3 text-body text-muted-foreground">
         The page could not be displayed. Retrying will re-render this section without
         reloading the application.
       </p>

@@ -1,0 +1,49 @@
+/**
+ * FederaCare — Background patterns.
+ *
+ * Ambient surface treatments, built entirely in CSS. No images, no canvas, no
+ * animation: a background that costs a network request or a paint loop is not
+ * worth what it adds.
+ *
+ * The connected-node field behind the landing hero is an SVG
+ * (`app/_components/hero-node-field.tsx`) rather than a CSS utility — an
+ * irregular graph cannot be expressed honestly as a tiled gradient, and a
+ * tiled approximation reads as graph paper the moment anyone looks at it.
+ * What remains here is the soft radial wash shared by any surface that needs
+ * atmosphere without topology.
+ *
+ * Intensity is theme-scoped. On the light page a tint has to be strong enough
+ * to survive against near-white; on deep navy the same value would glow.
+ */
+
+:root {
+  --pattern-glow-primary: color-mix(in oklab, var(--primary) 12%, transparent);
+  --pattern-glow-accent: color-mix(in oklab, var(--brand-accent) 9%, transparent);
+}
+
+.dark {
+  /*
+   * Glows go up in dark mode. A saturated wash has more room to breathe on
+   * navy before it stops looking like light and starts looking like paint.
+   */
+  --pattern-glow-primary: color-mix(in oklab, var(--primary) 16%, transparent);
+  --pattern-glow-accent: color-mix(in oklab, var(--brand-accent) 12%, transparent);
+}
+
+/**
+ * Two overlapping radial washes: royal blue centred above the fold, cyan
+ * offset to one side.
+ *
+ * Offsetting the second one is deliberate. Two concentric glows produce a
+ * symmetrical halo that looks like a lens effect; pulling the accent off-axis
+ * makes the light feel like it has a direction and a source.
+ *
+ * Both are anchored above the viewport edge so only their falloff is visible.
+ * Seeing where a glow begins is what makes it look like a gradient rather than
+ * like light.
+ */
+@utility pattern-glow {
+  background-image:
+    radial-gradient(60rem 34rem at 50% -8%, var(--pattern-glow-primary), transparent 70%),
+    radial-gradient(42rem 28rem at 82% 2%, var(--pattern-glow-accent), transparent 72%);
+}

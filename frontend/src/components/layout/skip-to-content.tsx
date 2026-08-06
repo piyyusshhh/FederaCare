@@ -13,7 +13,7 @@ export function SkipToContent({ targetId = 'main-content' }: { targetId?: string
   return (
     <a
       href={`#${targetId}`}
-      className="sr-only rounded-md bg-primary px-4 py-2 text-body-sm font-medium text-primary-foreground shadow-lg focus-visible:not-sr-only focus-visible:fixed focus-visible:top-4 focus-visible:left-4 focus-visible:z-50 focus-visible:ring-ring"
+      className="sr-only rounded-md bg-primary px-4 py-2 text-small font-medium text-primary-foreground shadow-high focus-visible:not-sr-only focus-visible:fixed focus-visible:top-4 focus-visible:left-4 focus-visible:z-50 focus-visible:ring-ring"
     >
       Skip to main content
     </a>

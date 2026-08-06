@@ -35,9 +35,9 @@ export default function GlobalError({
   return (
     <html lang="en">
       <body className="min-h-svh antialiased">
-        <main className="mx-auto flex min-h-svh w-full max-w-prose flex-col justify-center px-gutter-sm text-center">
-          <h1 className="text-heading-lg">FederaCare could not start</h1>
-          <p className="mt-3 text-body-md text-muted-foreground">
+        <main className="mx-auto flex min-h-svh w-full max-w-prose flex-col justify-center px-page-sm text-center">
+          <h1 className="text-h2">FederaCare could not start</h1>
+          <p className="mt-3 text-body text-muted-foreground">
             A fatal error prevented the application from loading. Please reload the page.
             If the problem persists, contact your administrator.
           </p>

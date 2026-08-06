@@ -1,31 +1,62 @@
 /**
  * FederaCare — Spacing and layout tokens.
  *
- * Tailwind v4 derives its whole numeric spacing scale from `--spacing`, so
- * `p-4` is `calc(var(--spacing) * 4)`. Keeping the 4px base means the default
- * scale stays intact and predictable.
+ * Tailwind v4 derives its entire numeric spacing scale from `--spacing`, so
+ * `p-4` is `calc(var(--spacing) * 4)`. Keeping the 4px base leaves the default
+ * scale intact and predictable.
  *
- * The named tokens below cover application chrome whose size must stay
- * identical across every screen. Defining them once prevents the classic
- * "sidebar is 256px here and 260px there" drift, and they participate in the
- * spacing namespace, so `w-sidebar`, `h-header` and `pt-header` all work.
+ * The named tokens below are the rhythm of the product. Their purpose is to
+ * remove per-screen judgement calls: "how much padding does a card get?" has
+ * one answer, everywhere. That consistency is most of what makes an interface
+ * feel calm and deliberate rather than assembled.
+ *
+ * They live in the `--spacing-*` namespace, so each one works with every
+ * spacing utility: `p-card`, `gap-grid`, `h-header`, `mt-section`.
  */
 
 @theme {
   --spacing: 0.25rem;
 
-  /* Application chrome. */
+  /* ---------------------------------------------------------------------
+   * Application chrome. Fixed sizes that must not drift between screens.
+   * ------------------------------------------------------------------ */
   --spacing-header: 3.5rem;
   --spacing-sidebar: 16rem;
   --spacing-sidebar-collapsed: 3.75rem;
 
-  /* Horizontal page gutters, stepped per breakpoint by layout components. */
-  --spacing-gutter-sm: 1rem;
-  --spacing-gutter-md: 1.5rem;
-  --spacing-gutter-lg: 2rem;
+  /* ---------------------------------------------------------------------
+   * Page padding — the horizontal gutter, stepped per breakpoint by layout
+   * components. Generous on desktop: whitespace at the edge of a dense
+   * dashboard is what stops it feeling cramped.
+   * ------------------------------------------------------------------ */
+  --spacing-page-sm: 1rem;
+  --spacing-page-md: 1.5rem;
+  --spacing-page-lg: 2.5rem;
 
-  /* Minimum interactive target. WCAG 2.2 (2.5.8) requires 24px; 36px keeps
-     controls comfortable on touch without inflating dense data tables. */
+  /* ---------------------------------------------------------------------
+   * Rhythm. Each scope has one value, and nesting them produces the
+   * hierarchy: sections are far apart, cards are closer, controls are close.
+   * ------------------------------------------------------------------ */
+
+  /** Vertical distance between top-level page sections. */
+  --spacing-section: 4rem;
+
+  /** Internal padding of a card, panel or dialog. */
+  --spacing-card: 1.5rem;
+
+  /** Vertical distance between fields in a form. */
+  --spacing-form: 1.25rem;
+
+  /** Gap between items in a grid or a list of cards. */
+  --spacing-grid: 1rem;
+
+  /** Gap between adjacent controls: a label and its input, icon and text. */
+  --spacing-component: 0.5rem;
+
+  /* ---------------------------------------------------------------------
+   * Minimum interactive target. WCAG 2.2 (2.5.8) requires 24px; 36px keeps
+   * controls comfortable under a thumb without inflating dense data tables.
+   * ------------------------------------------------------------------ */
   --spacing-tap: 2.25rem;
 
   /*

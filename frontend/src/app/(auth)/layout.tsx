@@ -14,7 +14,7 @@ import { ThemeToggle } from '@/components/common/theme-toggle';
  */
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="relative flex min-h-svh flex-col items-center justify-center px-gutter-sm py-12">
+    <div className="relative flex min-h-svh flex-col items-center justify-center px-page-sm py-12">
       <div className="absolute top-4 right-4">
         <ThemeToggle />
       </div>

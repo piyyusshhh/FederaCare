@@ -8,11 +8,11 @@ export default function NotFound() {
     <main
       id="main-content"
       tabIndex={-1}
-      className="mx-auto flex min-h-svh w-full max-w-prose flex-col justify-center px-gutter-sm text-center"
+      className="mx-auto flex min-h-svh w-full max-w-prose flex-col justify-center px-page-sm text-center"
     >
-      <p className="text-overline text-muted-foreground uppercase">Error 404</p>
-      <h1 className="mt-2 text-heading-lg">This page does not exist</h1>
-      <p className="mt-3 text-body-md text-muted-foreground">
+      <p className="text-label text-muted-foreground uppercase">Error 404</p>
+      <h1 className="mt-2 text-h2">This page does not exist</h1>
+      <p className="mt-3 text-body text-muted-foreground">
         The page may have been moved, or the link you followed may be out of date.
       </p>
 

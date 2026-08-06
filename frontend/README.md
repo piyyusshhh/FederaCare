@@ -72,6 +72,8 @@ src/
   app/                    Routes, layouts and error boundaries (App Router)
     (auth)/               Route group: unauthenticated screens
     (dashboard)/          Route group: authenticated product screens
+    design-system/        Living design-system documentation (404s in production)
+    icon.svg              Favicon, via the Next.js file convention
   components/
     common/               Small cross-cutting components
     dashboard/            Dashboard-specific composites
@@ -128,15 +130,68 @@ Treat it as vendored code. Local restyling belongs in the design tokens, so
 that re-running the CLI to pick up an upstream fix does not discard your
 changes.
 
+A handful of primitives — `button`, `input`, `card`, `badge`, `skeleton` — have
+been retuned beyond what tokens can express. Their export names and `data-slot`
+attributes are unchanged, so CLI-generated components that depend on them still
+work, and each file opens with a note explaining what was changed and why.
+
 ---
 
 ## Design system
 
+`/design-system` renders every token, component and motion variant on one page,
+in whichever theme is active. It is the fastest way to see the system, and
+because it renders the real components rather than pictures of them, it cannot
+go stale. The route 404s in production.
+
+### Component inventory
+
+Primitives live in `src/components/ui/` (retuned shadcn/Radix). Composites live
+beside the domain they serve:
+
+| Layer      | Components                                                                                               |
+| ---------- | -------------------------------------------------------------------------------------------------------- |
+| Controls   | Button (incl. loading / icon), Input, Textarea, SearchInput, Select, Checkbox, Switch, RadioGroup, Label |
+| Forms      | PasswordInput                                                                                            |
+| Feedback   | Alert, Skeleton, EmptyState, LoadingState, Toast (Sonner)                                                |
+| Overlays   | Dialog, Drawer, DropdownMenu, Popover, Tooltip                                                           |
+| Navigation | Tabs, Accordion, Breadcrumb, Pagination                                                                  |
+| Data       | Table, Card, Badge, StatusBadge, Avatar, MetricCard, StatCard, SectionHeader                             |
+
+Motion: `lib/motion.ts` — fade, fade-up, scale, slide, page, dialog, dropdown,
+toast, drawer, hover-lift, stagger. CSS durations/easings in `tokens/motion.css`.
+
+### Brand
+
+The mark is three hollow nodes arranged at 120°, each linked by a slight curve
+to a single solid core. That is federated learning as a silhouette: institutions
+that stay separate (hollow — data never leaves them) contribute to one shared
+model (the filled accent core). Four circles and three short curves on a
+32-unit grid, so there is no fine detail to lose at favicon size. No medical
+cross, stethoscope or heartbeat line.
+
+The hero diagram in `app/_components/federation-visual.tsx` repeats the same
+form at a larger scale — hollow rings arranged around one solid core — which is
+what makes the two read as one brand rather than two assets. The ultra-subtle
+node field behind the hero (`app/_components/hero-node-field.tsx`) is the same
+topology again, at ~4% opacity.
+
+`components/common/logo.tsx` exports `LogoMark` (icon-only) and `Logo` (the
+lockup, horizontal or stacked, in brand or monochrome). `app/icon.svg` is the
+favicon: the same geometry as a standalone file, with the brand colours inlined
+as hex because a favicon is rendered outside the document and cannot read CSS
+custom properties. **If the mark changes, both files must change.**
+
+### Tokens
+
 Tokens live in `src/styles/` and follow a two-tier model.
 
 **Tier 1 — primitives** (`styles/tokens/colors.css`) are the raw palette:
-`--brand-600`, `--neutral-200`, `--positive-500`. They are theme-agnostic and
-must never be referenced from a component.
+`--royal-700`, `--neutral-200`, `--emerald-500`. They are theme-agnostic, are
+deliberately _not_ exposed as Tailwind utilities, and must never be referenced
+from a component. Withholding them is what makes the tier boundary hold: if
+`bg-royal-600` existed it would be used, and every such use is a component that
+cannot re-theme.
 
 **Tier 2 — semantic roles** (`styles/globals.css`) map primitives to meaning
 per theme: `--primary`, `--muted-foreground`, `--border`, `--success`.
@@ -144,13 +199,24 @@ Components use only these. That indirection is what allows the entire product
 to be re-themed by editing one block, and it is why a component never has to
 know which theme is active.
 
-| Token group | File                    | Exposed as                                                                            |
-| ----------- | ----------------------- | ------------------------------------------------------------------------------------- |
-| Colour      | `tokens/colors.css`     | `bg-primary`, `text-muted-foreground`, `bg-success-subtle`                            |
-| Typography  | `tokens/typography.css` | `text-display-lg`, `text-heading-md`, `text-body-sm`, `text-caption`, `text-overline` |
-| Spacing     | `tokens/spacing.css`    | `h-header`, `w-sidebar`, `px-gutter-lg`, `max-w-content`                              |
-| Elevation   | `tokens/elevation.css`  | `shadow-xs` … `shadow-2xl`, defined per theme                                         |
-| Radius      | `globals.css`           | `rounded-sm` … `rounded-4xl`, all derived from `--radius`                             |
+| Token group | File                    | Exposed as                                                              |
+| ----------- | ----------------------- | ----------------------------------------------------------------------- |
+| Colour      | `tokens/colors.css`     | `bg-primary`, `text-muted-foreground`, `bg-success-subtle`              |
+| Typography  | `tokens/typography.css` | `text-display`, `text-h1` … `text-h4`, `text-body`, `text-label`        |
+| Spacing     | `tokens/spacing.css`    | `p-card`, `gap-grid`, `mt-section`, `h-header`, `px-page-lg`            |
+| Elevation   | `tokens/elevation.css`  | `shadow-flat` … `shadow-floating`, defined per theme                    |
+| Radius      | `globals.css`           | `rounded-xs` … `rounded-2xl`, `rounded-full`                            |
+| Motion      | `lib/motion.ts`         | `fadeUpVariants`, `staggerContainerVariants()`, `hoverLift`, `DURATION` |
+| Icons       | `constants/icons.ts`    | `ICON_SIZE`, `ICON_STROKE`, `ICON_DEFAULTS`                             |
+
+Three brand hues and no more: royal blue for authority, indigo as a second
+voice, electric cyan as the single high-energy accent. Restraint is what
+separates a product from a template — every extra hue is one more thing that
+has to look intentional in both themes.
+
+Note that shadcn's `--secondary` and `--accent` are neutral _UI surfaces_, not
+brand colours. The brand's secondary and accent hues are `--brand-secondary`
+and `--brand-accent`, kept separate so neither meaning has to be overloaded.
 
 Colours are authored in OKLCH. Unlike hex or HSL it is perceptually uniform:
 lightness tracks how bright a colour actually looks, so contrast can be
@@ -160,12 +226,31 @@ Shadows are defined per theme rather than once. A soft tinted shadow that reads
 as depth on white is invisible on a dark surface, where depth instead needs a
 stronger cast plus a light top edge.
 
+### Motion
+
+Every animation is composed from `lib/motion.ts`. Motion written inline drifts
+— one card eases over 200ms, the next over 300 — and the interface stops
+feeling like one piece of software. Reduced-motion is handled globally in
+`providers/motion-provider.tsx` and `styles/base.css`, so no variant needs its
+own guard.
+
+Import `m` rather than `motion` from `framer-motion`. The app is wrapped in
+`LazyMotion … strict`, which loads animation features on demand and throws if
+the full component is used — keeping the layout and drag engines out of the
+bundle unless something needs them.
+
 ### Adding a token
 
 1. Add the primitive to `tokens/colors.css` if the value is new.
 2. Map it to a semantic role in both `:root` and `.dark` in `globals.css`.
 3. Expose it to Tailwind in an `@theme inline` block so the utility responds to
    the active theme.
+4. **If it is a new `text-*` or `shadow-*` step, register it in `utils/cn.ts`.**
+   tailwind-merge resolves conflicts by pattern rather than by reading the
+   Tailwind config, so an unrecognised value after `text-` or `shadow-` is
+   treated as a _colour_. Left unregistered, `text-body` counts as a text
+   colour and will silently discard a real one it is composed with.
+5. Add it to `/design-system` so it is discoverable.
 
 ---
 

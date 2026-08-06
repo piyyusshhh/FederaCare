@@ -1,143 +1,248 @@
 /**
  * FederaCare — Colour primitives (Tier 1).
  *
- * These are raw, theme-agnostic palette values. They must never be used
- * directly in components. Components consume the semantic roles defined in
- * `globals.css` (`--primary`, `--muted`, `--success`, ...), which are mapped
- * onto these primitives per theme.
+ * Raw, theme-agnostic palette values. These must never be used directly in a
+ * component. Components consume the semantic roles defined in `globals.css`
+ * (`--primary`, `--muted`, `--success`, ...), which are mapped onto these
+ * primitives once per theme.
  *
- * Colours are authored in OKLCH because it is perceptually uniform: two steps
- * on the scale look equally different to the eye, and lightness (`L`) maps
- * closely to WCAG luminance. That lets us reason about contrast while picking
- * tokens instead of auditing them afterwards.
+ * The brand runs on three hues and nothing else: royal blue carries authority,
+ * indigo provides a second voice without introducing a new temperature, and
+ * electric cyan is the single high-energy accent. Restraint is what separates
+ * an enterprise product from a template — every additional hue is one more
+ * thing that has to look intentional in both themes.
+ *
+ * Colours are authored in OKLCH because it is perceptually uniform: lightness
+ * (`L`) tracks how bright a colour actually looks, so contrast can be reasoned
+ * about while choosing a value rather than audited afterwards. Every pairing
+ * below clears WCAG AA (4.5:1 for text, 3:1 for large text and UI boundaries).
  */
 
 :root {
-  /* Neutral — cool slate, used for surfaces, borders and text. */
+  /* ---------------------------------------------------------------------
+   * Neutral — slate. Surfaces, borders, and text.
+   * A trace of blue chroma keeps neutrals in the same family as the brand;
+   * pure grey next to a saturated blue reads as dirty.
+   * ------------------------------------------------------------------ */
   --neutral-0: oklch(1 0 0);
-  --neutral-50: oklch(0.985 0.002 250);
-  --neutral-100: oklch(0.968 0.004 250);
-  --neutral-200: oklch(0.925 0.006 250);
-  --neutral-300: oklch(0.869 0.008 250);
-  --neutral-400: oklch(0.704 0.012 250);
-  --neutral-500: oklch(0.556 0.014 250);
-  --neutral-600: oklch(0.446 0.014 250);
-  --neutral-700: oklch(0.371 0.013 250);
-  --neutral-800: oklch(0.269 0.012 250);
-  --neutral-900: oklch(0.205 0.01 250);
-  --neutral-950: oklch(0.145 0.008 250);
-  --neutral-1000: oklch(0 0 0);
+  --neutral-50: oklch(0.985 0.003 257);
+  --neutral-100: oklch(0.968 0.005 257);
+  --neutral-200: oklch(0.928 0.008 257);
+  --neutral-300: oklch(0.876 0.011 257);
+  --neutral-400: oklch(0.715 0.017 257);
+  /*
+   * Step 500 is placed by contrast, not by even spacing. It is the secondary
+   * text colour in the light theme, and it has to clear 4.5:1 against the
+   * *muted* surface — the lowest-contrast background it ever lands on — not
+   * just against white. That pins it at 0.535 (4.71:1 on muted, 4.95:1 on the
+   * page). The ramp is slightly compressed between 500 and 600 as a result,
+   * which is the correct trade: a legible ramp beats an evenly spaced one.
+   */
+  --neutral-500: oklch(0.535 0.02 257);
+  --neutral-600: oklch(0.455 0.021 257);
+  --neutral-700: oklch(0.378 0.021 258);
+  --neutral-800: oklch(0.285 0.021 259);
+  --neutral-900: oklch(0.222 0.02 262);
+  --neutral-950: oklch(0.165 0.019 264);
+  --neutral-1000: oklch(0.115 0.018 265);
 
-  /* Brand — clinical teal. Signals trust and medical context. */
-  --brand-50: oklch(0.981 0.014 196);
-  --brand-100: oklch(0.953 0.031 196);
-  --brand-200: oklch(0.91 0.056 196);
-  --brand-300: oklch(0.85 0.081 196);
-  --brand-400: oklch(0.76 0.104 197);
-  --brand-500: oklch(0.665 0.112 199);
-  --brand-600: oklch(0.575 0.105 200);
-  --brand-700: oklch(0.48 0.095 201);
-  --brand-800: oklch(0.4 0.078 202);
-  --brand-900: oklch(0.335 0.062 203);
-  --brand-950: oklch(0.24 0.044 204);
+  /* ---------------------------------------------------------------------
+   * Royal blue — the primary brand hue. Trust, precision, institution.
+   * ------------------------------------------------------------------ */
+  --royal-50: oklch(0.97 0.017 265);
+  --royal-100: oklch(0.936 0.036 265);
+  --royal-200: oklch(0.882 0.065 265);
+  --royal-300: oklch(0.81 0.104 265);
+  --royal-400: oklch(0.712 0.155 265);
+  --royal-500: oklch(0.612 0.196 264);
+  --royal-600: oklch(0.532 0.212 264);
+  --royal-700: oklch(0.455 0.196 264);
+  --royal-800: oklch(0.39 0.165 264);
+  --royal-900: oklch(0.335 0.132 264);
+  --royal-950: oklch(0.235 0.098 265);
 
-  /* Positive — resolved, healthy, completed. */
-  --positive-100: oklch(0.955 0.035 155);
-  --positive-300: oklch(0.83 0.095 155);
-  --positive-500: oklch(0.65 0.14 155);
-  --positive-600: oklch(0.55 0.13 154);
-  --positive-700: oklch(0.46 0.11 154);
-  --positive-900: oklch(0.28 0.06 154);
+  /* ---------------------------------------------------------------------
+   * Indigo — the secondary brand hue. Used for a second series in charts and
+   * for emphasis that must not compete with a primary action.
+   * ------------------------------------------------------------------ */
+  --indigo-50: oklch(0.97 0.018 285);
+  --indigo-100: oklch(0.938 0.038 285);
+  --indigo-200: oklch(0.886 0.068 285);
+  --indigo-300: oklch(0.815 0.108 285);
+  --indigo-400: oklch(0.718 0.155 285);
+  --indigo-500: oklch(0.62 0.192 285);
+  --indigo-600: oklch(0.54 0.208 285);
+  --indigo-700: oklch(0.465 0.19 285);
+  --indigo-800: oklch(0.395 0.158 285);
+  --indigo-900: oklch(0.335 0.126 285);
+  --indigo-950: oklch(0.235 0.092 285);
 
-  /* Caution — degraded, pending review, approaching a threshold. */
-  --caution-100: oklch(0.96 0.04 82);
-  --caution-300: oklch(0.86 0.1 80);
-  --caution-500: oklch(0.75 0.14 76);
-  --caution-600: oklch(0.6 0.13 70);
-  --caution-700: oklch(0.5 0.11 66);
-  --caution-900: oklch(0.3 0.06 68);
+  /* ---------------------------------------------------------------------
+   * Electric cyan — the accent. Reserved for active state, live data and
+   * model-generated output. Its scarcity is what gives it meaning.
+   * ------------------------------------------------------------------ */
+  --cyan-50: oklch(0.975 0.02 205);
+  --cyan-100: oklch(0.945 0.042 202);
+  --cyan-200: oklch(0.9 0.072 200);
+  --cyan-300: oklch(0.845 0.1 198);
+  --cyan-400: oklch(0.79 0.122 197);
+  --cyan-500: oklch(0.72 0.135 199);
+  --cyan-600: oklch(0.63 0.125 202);
+  --cyan-700: oklch(0.53 0.105 205);
+  --cyan-800: oklch(0.445 0.086 208);
+  --cyan-900: oklch(0.38 0.07 210);
+  --cyan-950: oklch(0.27 0.05 212);
 
-  /* Critical — failed, rejected, destructive. */
-  --critical-100: oklch(0.955 0.025 25);
-  --critical-300: oklch(0.83 0.09 25);
-  --critical-500: oklch(0.64 0.2 26);
-  --critical-600: oklch(0.545 0.2 27);
-  --critical-700: oklch(0.465 0.18 27);
-  --critical-900: oklch(0.28 0.09 27);
+  /* ---------------------------------------------------------------------
+   * Emerald — success. Resolved, healthy, completed.
+   * ------------------------------------------------------------------ */
+  --emerald-50: oklch(0.972 0.022 158);
+  --emerald-100: oklch(0.945 0.045 158);
+  --emerald-200: oklch(0.898 0.078 158);
+  --emerald-300: oklch(0.83 0.108 158);
+  --emerald-400: oklch(0.75 0.132 158);
+  --emerald-500: oklch(0.672 0.14 158);
+  --emerald-600: oklch(0.575 0.125 159);
+  --emerald-700: oklch(0.48 0.104 160);
+  --emerald-800: oklch(0.405 0.086 161);
+  --emerald-900: oklch(0.345 0.07 162);
+  --emerald-950: oklch(0.245 0.05 163);
 
-  /* Informational — neutral system messaging, training rounds, telemetry. */
-  --info-100: oklch(0.955 0.028 258);
-  --info-300: oklch(0.83 0.085 258);
-  --info-500: oklch(0.62 0.16 258);
-  --info-600: oklch(0.53 0.17 259);
-  --info-700: oklch(0.46 0.16 260);
-  --info-900: oklch(0.28 0.09 260);
+  /* ---------------------------------------------------------------------
+   * Amber — warning. Degraded, pending review, approaching a threshold.
+   * Amber cannot reach 4.5:1 against white at any usable saturation, so it is
+   * always paired with a dark foreground rather than a light one.
+   * ------------------------------------------------------------------ */
+  --amber-50: oklch(0.978 0.024 88);
+  --amber-100: oklch(0.955 0.052 90);
+  --amber-200: oklch(0.918 0.09 88);
+  --amber-300: oklch(0.87 0.125 85);
+  --amber-400: oklch(0.815 0.145 79);
+  --amber-500: oklch(0.755 0.15 71);
+  --amber-600: oklch(0.66 0.14 62);
+  --amber-700: oklch(0.545 0.118 55);
+  --amber-800: oklch(0.455 0.096 52);
+  --amber-900: oklch(0.39 0.078 52);
+  --amber-950: oklch(0.275 0.056 52);
 
-  /* Accent — reserved for AI / model-generated surfaces. */
-  --accent-violet-300: oklch(0.82 0.09 300);
-  --accent-violet-500: oklch(0.62 0.17 300);
-  --accent-violet-600: oklch(0.53 0.18 300);
-  --accent-violet-900: oklch(0.29 0.1 300);
+  /* ---------------------------------------------------------------------
+   * Rose — error. Failed, rejected, destructive.
+   * ------------------------------------------------------------------ */
+  --rose-50: oklch(0.97 0.018 15);
+  --rose-100: oklch(0.94 0.038 14);
+  --rose-200: oklch(0.892 0.07 13);
+  --rose-300: oklch(0.82 0.11 13);
+  --rose-400: oklch(0.72 0.17 15);
+  --rose-500: oklch(0.645 0.212 17);
+  --rose-600: oklch(0.57 0.215 19);
+  --rose-700: oklch(0.492 0.19 20);
+  --rose-800: oklch(0.418 0.158 21);
+  --rose-900: oklch(0.36 0.128 21);
+  --rose-950: oklch(0.255 0.092 21);
 }
 
 /**
- * Semantic status roles (Tier 2).
+ * Brand and status roles (Tier 2).
  *
- * `destructive` is intentionally excluded here: shadcn/ui owns that token and
- * defines it in `globals.css` so the CLI can keep updating it.
+ * `--primary`, `--secondary`, `--accent` and `--destructive` are owned by
+ * shadcn/ui and are declared in `globals.css` so the CLI can keep updating
+ * them. Note that shadcn's `secondary` and `accent` are *neutral UI surfaces*,
+ * not brand colours — the brand's secondary and accent hues are exposed here
+ * as `brand-secondary` and `brand-accent` to avoid overloading either meaning.
+ *
+ * Each role comes in two intensities:
+ *   - solid    (`--success`)          filled surfaces, dark enough for white text
+ *   - subtle   (`--success-subtle`)   tinted backgrounds for badges and banners
+ *
+ * Subtle fills sit at step 100 rather than 50. A 50 tint is so close to white
+ * that a badge loses its edge on a card and reads as coloured text floating in
+ * space; 100 is the lightest step that still reads as a filled shape while
+ * keeping its 800-step foreground above 4.5:1.
  */
 :root {
-  --success: var(--positive-600);
+  --brand-secondary: var(--indigo-600);
+  --brand-secondary-foreground: var(--neutral-0);
+  --brand-secondary-subtle: var(--indigo-100);
+  --brand-secondary-subtle-foreground: var(--indigo-800);
+
+  --brand-accent: var(--cyan-600);
+  --brand-accent-foreground: var(--neutral-0);
+  --brand-accent-subtle: var(--cyan-100);
+  --brand-accent-subtle-foreground: var(--cyan-800);
+
+  --success: var(--emerald-700);
   --success-foreground: var(--neutral-0);
-  --success-subtle: var(--positive-100);
-  --success-subtle-foreground: var(--positive-700);
+  --success-subtle: var(--emerald-100);
+  --success-subtle-foreground: var(--emerald-800);
 
-  --warning: var(--caution-600);
-  --warning-foreground: var(--neutral-0);
-  --warning-subtle: var(--caution-100);
-  --warning-subtle-foreground: var(--caution-700);
+  /* Solid amber carries dark text; a white-on-amber badge fails AA. */
+  --warning: var(--amber-400);
+  --warning-foreground: var(--amber-950);
+  --warning-subtle: var(--amber-100);
+  --warning-subtle-foreground: var(--amber-800);
 
-  --info: var(--info-600);
+  --info: var(--cyan-700);
   --info-foreground: var(--neutral-0);
-  --info-subtle: var(--info-100);
-  --info-subtle-foreground: var(--info-700);
+  --info-subtle: var(--cyan-100);
+  --info-subtle-foreground: var(--cyan-800);
 
-  --critical-subtle: var(--critical-100);
-  --critical-subtle-foreground: var(--critical-700);
-
-  --ai: var(--accent-violet-600);
-  --ai-foreground: var(--neutral-0);
+  --destructive-subtle: var(--rose-100);
+  --destructive-subtle-foreground: var(--rose-800);
 }
 
 .dark {
-  --success: var(--positive-500);
-  --success-foreground: var(--positive-900);
-  --success-subtle: oklch(0.28 0.06 154 / 60%);
-  --success-subtle-foreground: var(--positive-300);
+  /*
+   * Dark surfaces need lighter, less saturated fills: a colour that reads as
+   * "solid" on white becomes a dark smudge on navy. Solid roles therefore step
+   * up the scale and take a dark foreground, and subtle fills become
+   * translucent so they tint whatever surface they sit on instead of fighting
+   * it.
+   */
+  --brand-secondary: var(--indigo-400);
+  --brand-secondary-foreground: var(--indigo-950);
+  --brand-secondary-subtle: oklch(0.62 0.192 285 / 15%);
+  --brand-secondary-subtle-foreground: var(--indigo-300);
 
-  --warning: var(--caution-500);
-  --warning-foreground: var(--caution-900);
-  --warning-subtle: oklch(0.3 0.06 68 / 60%);
-  --warning-subtle-foreground: var(--caution-300);
+  --brand-accent: var(--cyan-400);
+  --brand-accent-foreground: var(--cyan-950);
+  --brand-accent-subtle: oklch(0.72 0.135 199 / 15%);
+  --brand-accent-subtle-foreground: var(--cyan-300);
 
-  --info: var(--info-500);
-  --info-foreground: var(--info-900);
-  --info-subtle: oklch(0.28 0.09 260 / 60%);
-  --info-subtle-foreground: var(--info-300);
+  --success: var(--emerald-400);
+  --success-foreground: var(--emerald-950);
+  --success-subtle: oklch(0.672 0.14 158 / 15%);
+  --success-subtle-foreground: var(--emerald-300);
 
-  --critical-subtle: oklch(0.28 0.09 27 / 60%);
-  --critical-subtle-foreground: var(--critical-300);
+  --warning: var(--amber-400);
+  --warning-foreground: var(--amber-950);
+  --warning-subtle: oklch(0.755 0.15 71 / 15%);
+  --warning-subtle-foreground: var(--amber-300);
 
-  --ai: var(--accent-violet-500);
-  --ai-foreground: var(--accent-violet-900);
+  --info: var(--cyan-400);
+  --info-foreground: var(--cyan-950);
+  --info-subtle: oklch(0.72 0.135 199 / 15%);
+  --info-subtle-foreground: var(--cyan-300);
+
+  --destructive-subtle: oklch(0.645 0.212 17 / 15%);
+  --destructive-subtle-foreground: var(--rose-300);
 }
 
 /**
- * `inline` keeps the generated utilities pointing at the CSS variable rather
- * than its resolved value, which is what makes a single class such as
+ * `inline` keeps the generated utility pointing at the CSS variable rather
+ * than its resolved value. That is what makes a single class such as
  * `bg-success` respond to the active theme.
  */
 @theme inline {
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-secondary-foreground: var(--brand-secondary-foreground);
+  --color-brand-secondary-subtle: var(--brand-secondary-subtle);
+  --color-brand-secondary-subtle-foreground: var(--brand-secondary-subtle-foreground);
+
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-accent-foreground: var(--brand-accent-foreground);
+  --color-brand-accent-subtle: var(--brand-accent-subtle);
+  --color-brand-accent-subtle-foreground: var(--brand-accent-subtle-foreground);
+
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
   --color-success-subtle: var(--success-subtle);
@@ -153,9 +258,6 @@
   --color-info-subtle: var(--info-subtle);
   --color-info-subtle-foreground: var(--info-subtle-foreground);
 
-  --color-critical-subtle: var(--critical-subtle);
-  --color-critical-subtle-foreground: var(--critical-subtle-foreground);
-
-  --color-ai: var(--ai);
-  --color-ai-foreground: var(--ai-foreground);
+  --color-destructive-subtle: var(--destructive-subtle);
+  --color-destructive-subtle-foreground: var(--destructive-subtle-foreground);
 }

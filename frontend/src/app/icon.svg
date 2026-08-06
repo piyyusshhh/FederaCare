@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="FederaCare">
+  <!--
+    Favicon. Picked up automatically by the Next.js `app/icon` file convention.
+
+    This is a standalone copy of `components/common/logo.tsx`, not an import,
+    because a favicon is rendered outside the document: it cannot read CSS
+    custom properties, so the brand tokens are inlined as hex. The values are
+    the sRGB equivalents of the royal 700/400 and cyan 600/400 primitives.
+
+    The geometry is otherwise identical to the component. If one changes, both
+    must.
+
+    (Note for editors: this is parsed as XML, so a comment may not contain a
+    double hyphen. Writing the token names with their leading dashes here is a
+    parse error, not a style question.)
+  -->
+  <style>
+    .structure { stroke: #1a48c1 }
+    .core { fill: #009ea9 }
+    @media (prefers-color-scheme: dark) {
+      .structure { stroke: #729eff }
+      .core { fill: #3ad2d5 }
+    }
+  </style>
+  <g class="structure" fill="none" stroke-linecap="round">
+    <g stroke-width="1.75">
+      <path d="M16 8.6 Q18.4 11.4 16 13.2" />
+      <path d="M22.9 19.7 Q18.6 19.4 17.6 16.9" />
+      <path d="M9.1 19.7 Q13.4 19.4 14.4 16.9" />
+    </g>
+    <g stroke-width="2">
+      <circle cx="16" cy="5.8" r="2.6" />
+      <circle cx="24.83" cy="21.1" r="2.6" />
+      <circle cx="7.17" cy="21.1" r="2.6" />
+    </g>
+  </g>
+  <circle class="core" cx="16" cy="16" r="3.4" />
+</svg>

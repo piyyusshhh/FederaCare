@@ -1,67 +1,88 @@
 /**
  * FederaCare — Typography scale.
  *
- * A closed set of named steps, rather than Tailwind's open `text-[13px]`
- * escape hatch. Each step bundles size, line height, tracking and weight so a
- * heading always looks the same wherever it is used.
+ * A closed set of named steps rather than Tailwind's open `text-[13px]` escape
+ * hatch. Each step bundles size, line height, tracking and weight, so a
+ * heading looks identical wherever it appears and a screen can be built
+ * without making a single typographic decision.
  *
- * Tailwind's default `text-xs … text-9xl` scale stays available for one-off
- * needs; the named steps below are what product surfaces should reach for.
+ * Two rules are baked into the numbers:
  *
- * Optical sizing note: larger text needs tighter tracking to read as one word
- * shape, which is why letter-spacing goes negative as size increases.
+ *   Tracking tightens as size grows. Large text set at default spacing looks
+ *   loose and amateurish; the negative values below counteract that so a
+ *   display line reads as one shape.
+ *
+ *   Line height loosens as size shrinks. A 56px headline needs 1.05 to stay
+ *   compact, while 16px body copy needs 1.65 to stay readable across a
+ *   paragraph.
+ *
+ * Tailwind's default `text-xs … text-9xl` scale remains available for genuine
+ * one-offs, but product surfaces should use the named steps.
  */
 
 @theme {
-  /* Display — marketing and empty-state hero copy only. */
-  --text-display-lg: 3.5rem;
-  --text-display-lg--line-height: 1.05;
-  --text-display-lg--letter-spacing: -0.03em;
-  --text-display-lg--font-weight: 700;
+  /*
+   * Display — the largest step. Marketing headlines and full-page empty
+   * states only.
+   *
+   * Fluid between 40px and 64px. The ceiling is set by line length, not by
+   * taste: at 64px a 28-character line occupies roughly 870px, which is the
+   * widest a centred headline can run before it stops reading as one shape.
+   * Pushing the top end higher forces the copy to wrap and costs more than the
+   * extra size gains.
+   */
+  --text-display: clamp(2.5rem, 1.35rem + 3.6vw, 4rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.038em;
+  --text-display--font-weight: 700;
 
-  --text-display-md: 2.75rem;
-  --text-display-md--line-height: 1.1;
-  --text-display-md--letter-spacing: -0.025em;
-  --text-display-md--font-weight: 700;
+  /* H1 — one per page, the page title. */
+  --text-h1: 2.25rem;
+  --text-h1--line-height: 1.15;
+  --text-h1--letter-spacing: -0.025em;
+  --text-h1--font-weight: 700;
 
-  --text-display-sm: 2.25rem;
-  --text-display-sm--line-height: 1.15;
-  --text-display-sm--letter-spacing: -0.02em;
-  --text-display-sm--font-weight: 700;
+  /* H2 — major section headings. */
+  --text-h2: 1.75rem;
+  --text-h2--line-height: 1.2;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h2--font-weight: 600;
 
-  /* Heading — section and page titles inside the product. */
-  --text-heading-lg: 1.75rem;
-  --text-heading-lg--line-height: 1.2;
-  --text-heading-lg--letter-spacing: -0.015em;
-  --text-heading-lg--font-weight: 600;
+  /* H3 — subsection headings, card group titles. */
+  --text-h3: 1.375rem;
+  --text-h3--line-height: 1.3;
+  --text-h3--letter-spacing: -0.015em;
+  --text-h3--font-weight: 600;
 
-  --text-heading-md: 1.375rem;
-  --text-heading-md--line-height: 1.3;
-  --text-heading-md--letter-spacing: -0.01em;
-  --text-heading-md--font-weight: 600;
+  /* H4 — card titles, dialog titles, the smallest heading. */
+  --text-h4: 1.125rem;
+  --text-h4--line-height: 1.4;
+  --text-h4--letter-spacing: -0.01em;
+  --text-h4--font-weight: 600;
 
-  --text-heading-sm: 1.125rem;
-  --text-heading-sm--line-height: 1.4;
-  --text-heading-sm--letter-spacing: -0.005em;
-  --text-heading-sm--font-weight: 600;
-
-  /* Body — the default reading sizes. `body-md` is the product baseline. */
-  --text-body-lg: 1rem;
+  /* Body large — introductory paragraphs and empty-state copy. */
+  --text-body-lg: 1.125rem;
   --text-body-lg--line-height: 1.6;
+  --text-body-lg--letter-spacing: -0.005em;
 
-  --text-body-md: 0.875rem;
-  --text-body-md--line-height: 1.55;
+  /* Body — the default. Applied to `<body>` in `base.css`. */
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
 
-  --text-body-sm: 0.8125rem;
-  --text-body-sm--line-height: 1.5;
+  /* Small — dense UI: table cells, secondary descriptions, form hints. */
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.55;
 
-  /* Support — metadata, table footers, form hints. */
-  --text-caption: 0.75rem;
+  /* Caption — metadata, timestamps, footnotes. */
+  --text-caption: 0.8125rem;
   --text-caption--line-height: 1.45;
-  --text-caption--letter-spacing: 0.005em;
 
-  --text-overline: 0.6875rem;
-  --text-overline--line-height: 1.4;
-  --text-overline--letter-spacing: 0.08em;
-  --text-overline--font-weight: 600;
+  /*
+   * Label — form labels and section eyebrows. The wide tracking is what makes
+   * small uppercase text legible; without it the letters collide.
+   */
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.06em;
+  --text-label--font-weight: 600;
 }

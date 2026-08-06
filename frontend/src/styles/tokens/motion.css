@@ -1,0 +1,26 @@
+/**
+ * FederaCare — Motion tokens (CSS).
+ *
+ * Durations and easings as CSS custom properties for transitions that live in
+ * stylesheets rather than Framer Motion. Keep these numerically aligned with
+ * `lib/motion.ts` (`DURATION` / `EASE`) so a hover and an entrance never feel
+ * like they belong to different products.
+ */
+
+:root {
+  --duration-instant: 100ms;
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-entrance: cubic-bezier(0, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+@theme inline {
+  --animate-duration-instant: var(--duration-instant);
+  --animate-duration-fast: var(--duration-fast);
+  --animate-duration-normal: var(--duration-normal);
+  --animate-duration-slow: var(--duration-slow);
+}

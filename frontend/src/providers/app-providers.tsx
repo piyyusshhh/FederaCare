@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 
 import { Toaster } from '@/components/ui/sonner';
+import { TooltipProvider } from '@/components/ui/tooltip';
 import { MotionProvider } from '@/providers/motion-provider';
 import { QueryProvider } from '@/providers/query-provider';
 import { ThemeProvider } from '@/providers/theme-provider';
@@ -25,8 +26,10 @@ export function AppProviders({ children }: AppProvidersProps) {
     <ThemeProvider>
       <QueryProvider>
         <MotionProvider>
-          {children}
-          <Toaster position="bottom-right" closeButton richColors />
+          <TooltipProvider>
+            {children}
+            <Toaster position="bottom-right" closeButton richColors />
+          </TooltipProvider>
         </MotionProvider>
       </QueryProvider>
     </ThemeProvider>

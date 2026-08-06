@@ -86,6 +86,7 @@ const eslintConfig = [
     files: ['src/components/ui/**'],
     rules: {
       'simple-import-sort/imports': 'off',
+      'simple-import-sort/exports': 'off',
       '@typescript-eslint/consistent-type-imports': 'off',
     },
   },
