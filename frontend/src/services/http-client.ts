@@ -74,7 +74,10 @@ httpClient.interceptors.response.use(
   (error: unknown) => {
     const apiError = toApiError(error);
 
-    if (apiError.kind === 'unauthorized') {
+    // Login/register can legitimately return 401 with no session. Only tear
+    // down local state when a bearer token was actually attached — that is the
+    // expired-session case the UI needs to recover from.
+    if (apiError.kind === 'unauthorized' && getAuthToken()) {
       onUnauthorized();
     }
 

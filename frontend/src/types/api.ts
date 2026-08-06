@@ -40,4 +40,27 @@ export type ApiErrorBody = ApiErrorResponse | FastApiErrorResponse;
 export interface AuthTokenResponse {
   access_token: string;
   token_type: 'bearer';
+  /**
+   * Reserved for when the backend issues refresh tokens. Absent today —
+   * the client stores `null` and ignores the field until the contract lands.
+   */
+  refresh_token?: string | null;
+}
+
+/** JWT claims projected by `GET /users/me` (and decoded from the access token). */
+export interface AuthUser {
+  id: number;
+  email: string;
+  role: string;
+}
+
+/** Profile fields returned inside `POST /users/` success `data`. */
+export interface RegisteredUser {
+  id: number;
+  full_name: string;
+  email: string;
+  role: string;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
 }

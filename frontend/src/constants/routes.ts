@@ -12,6 +12,8 @@ export const ROUTES = {
     login: '/login',
     register: '/register',
     forgotPassword: '/forgot-password',
+    resetPassword: '/reset-password',
+    verifyEmail: '/verify-email',
   },
 
   dashboard: {

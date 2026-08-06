@@ -3,6 +3,8 @@ export type {
   ApiErrorResponse,
   ApiSuccessResponse,
   AuthTokenResponse,
+  AuthUser,
   FastApiErrorResponse,
   FastApiValidationIssue,
+  RegisteredUser,
 } from '@/types/api';
