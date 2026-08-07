@@ -1,6 +1,8 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.handlers import register_exception_handlers
+from app.core.settings import settings
 from app.middleware.logging import LoggingMiddleware
 from app.modules.appointments.router import router as appointment_router
 from app.modules.doctors.router import router as doctor_router
@@ -26,6 +28,17 @@ app = FastAPI(
 
 # Register global exception handlers
 register_exception_handlers(app)
+
+# CORS must be outermost so preflight OPTIONS from the Next.js origin
+# receives Access-Control-* headers before any other middleware runs.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origin_list,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+    expose_headers=["X-Request-Id"],
+)
 
 # Register middleware
 app.add_middleware(LoggingMiddleware)
